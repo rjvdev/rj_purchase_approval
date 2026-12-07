@@ -119,6 +119,20 @@ class TestEmailLink(PurchaseApprovalCommon, HttpCase):
         with self.assertRaises(AccessError):
             reviews.read(["token_hash"])
 
+    def test_approver_email_cannot_be_redirected(self):
+        """A buyer must not redirect an approver's links to their own mailbox."""
+        self.buyer.group_ids = [(4, self.env.ref("base.group_partner_manager").id)]
+        self._create_rule(steps=[{"approver_type": "external", "partner_ids": [self.external.id]}])
+        with self.assertRaises(AccessError):
+            self.external.with_user(self.buyer).email = "buyer-inbox@example.com"
+        with self.assertRaises(AccessError):
+            self.manager.partner_id.with_user(self.buyer).email = "buyer-inbox@example.com"
+        # Their own address, an unrelated contact, and a purchase administrator: allowed.
+        self.buyer.partner_id.with_user(self.buyer).email = "pa_buyer2@example.com"
+        self.vendor.with_user(self.buyer).email = "sales@vendor.example.com"
+        self.external.with_user(self.purchase_admin).email = "board2@example.com"
+        self.assertEqual(self.external.email, "board2@example.com")
+
     def test_email_click_signed_by_approver(self):
         self._create_rule(steps=[{"approver_type": "manager"}])
         order = self._create_order()

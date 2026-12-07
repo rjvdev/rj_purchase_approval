@@ -37,13 +37,11 @@ jobs:
     needs: lint
     runs-on: ubuntu-24.04
     timeout-minutes: 45
-    env:
-      LAB: ${{ runner.temp }}/odoo-multiverse
     steps:
       - uses: actions/checkout@v7
 
       - name: Get the odoo-multiverse lab
-        run: git clone --depth 1 https://github.com/rjvdev/odoo-multiverse.git "$LAB"
+        run: git clone --depth 1 https://github.com/rjvdev/odoo-multiverse.git "$RUNNER_TEMP/odoo-multiverse"
 
       - name: Start Odoo 19
         working-directory: ${{ runner.temp }}/odoo-multiverse

@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20261102\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-07 04:50+0000\n"
-"PO-Revision-Date: 2026-12-07 04:50+0000\n"
+"POT-Creation-Date: 2026-12-07 05:18+0000\n"
+"PO-Revision-Date: 2026-12-07 05:18+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: fr\n"
@@ -606,6 +606,11 @@ msgid "Confirm the order as soon as the last approver approves it"
 msgstr "Confirmer la commande dès que le dernier approbateur l'approuve"
 
 #. module: rj_purchase_approval
+#: model:ir.model,name:rj_purchase_approval.model_res_partner
+msgid "Contact"
+msgstr "Contact"
+
+#. module: rj_purchase_approval
 #: model:ir.model.fields,help:rj_purchase_approval.field_purchase_approval_rule_step__partner_ids
 msgid "Contacts without an Odoo account. They approve from the email they receive."
 msgstr "Contacts sans compte Odoo. Ils approuvent depuis l'e-mail qu'ils reçoivent."
@@ -685,6 +690,7 @@ msgstr "Départements, catégories de produits, fournisseurs, comptes analytique
 #: model:ir.model.fields,field_description:rj_purchase_approval.field_purchase_order_line__display_name
 #: model:ir.model.fields,field_description:rj_purchase_approval.field_res_company__display_name
 #: model:ir.model.fields,field_description:rj_purchase_approval.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:rj_purchase_approval.field_res_partner__display_name
 msgid "Display Name"
 msgstr "Nom affiché"
 
@@ -811,6 +817,7 @@ msgstr "Historique"
 #: model:ir.model.fields,field_description:rj_purchase_approval.field_purchase_order_line__id
 #: model:ir.model.fields,field_description:rj_purchase_approval.field_res_company__id
 #: model:ir.model.fields,field_description:rj_purchase_approval.field_res_config_settings__id
+#: model:ir.model.fields,field_description:rj_purchase_approval.field_res_partner__id
 msgid "ID"
 msgstr "ID"
 
@@ -986,6 +993,12 @@ msgstr "Nombre d'approbations nécessaires pour terminer l'étape. 0 = tous les 
 #: model:ir.model.fields.selection,name:rj_purchase_approval.selection__purchase_approval_review__channel__odoo
 msgid "Odoo"
 msgstr "Odoo"
+
+#. module: rj_purchase_approval
+#. odoo-python
+#: code:addons/rj_purchase_approval/models/res_partner.py:0
+msgid "Only the person themselves, a purchase administrator or an administrator can change the email address of %s: purchase approval links are sent to it."
+msgstr "Seuls la personne elle-même, un administrateur Achats ou un administrateur peuvent modifier l'adresse e-mail de %s : les liens d'approbation des achats y sont envoyés."
 
 #. module: rj_purchase_approval
 #: model_terms:ir.ui.view,arch_db:rj_purchase_approval.purchase_approval_decision_wizard_view_form
