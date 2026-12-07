@@ -4,8 +4,9 @@
     "approval by email, refusal reasons and audit trail",
     "version": "19.0.1.0.0",
     "category": "Supply Chain/Purchase",
-    "license": "LGPL-3",
+    "license": "Other OSI approved licence",
     "author": "rjvdev",
+    "website": "https://github.com/rjvdev/rj_purchase_approval",
     "depends": ["purchase", "hr"],
     "data": [
         "security/purchase_approval_security.xml",

@@ -1,6 +1,6 @@
 # Cahier des charges – Module de validation des achats Odoo 19
 
-Le module répond à trois questions pour chaque achat : **quand faut-il valider, qui valide, et comment valide-t-on**. Chaque question propose plusieurs options combinables, configurables sans code. Licence LGPL-3, publication sur GitHub et sur l'Odoo Apps Store, gratuit.
+Le module répond à trois questions pour chaque achat : **quand faut-il valider, qui valide, et comment valide-t-on**. Chaque question propose plusieurs options combinables, configurables sans code. Licence MIT, publication sur GitHub et sur l'Odoo Apps Store, gratuit.
 
 ## 1. Objectifs
 
@@ -143,11 +143,11 @@ Le module est riche, mais chaque écran doit rester compréhensible sans formati
 | Version 2 | Délégation planifiée et suppléants, escalade et relances, simulateur, modèles préremplis PME, ONG, grande entreprise, tableau de bord, rapport PDF d'audit |
 | Plus tard | Extension aux factures fournisseurs et aux notes de frais |
 
-Claude Code livre la version 1 complète et testée avant de commencer la version 2.
+La version 1 est livrée complète et testée avant de commencer la version 2.
 
 ## Traçabilité avec le benchmark
 
-Chaque fonctionnalité renvoie à l'existant qui l'inspire, à la section correspondante du [Benchmark – Validation des achats dans les ERP](https://claude.ai/artifact/2hCuFWQDffQ2v2KeabcrJv) et à une source publique vérifiable. Pour le développement, placer le benchmark et ce cahier des charges en Markdown dans le dossier `docs/` du dépôt.
+Chaque fonctionnalité renvoie à l'existant qui l'inspire, à la section correspondante du [Benchmark – Validation des achats dans les ERP](benchmark.md) et à une source publique vérifiable. Pour le développement, placer le benchmark et ce cahier des charges en Markdown dans le dossier `docs/` du dépôt.
 
 | Fonctionnalité du module | Existant qui l'inspire | Section du benchmark | Source publique |
 | --- | --- | --- | --- |

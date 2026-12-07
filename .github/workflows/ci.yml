@@ -1,0 +1,74 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    name: lint
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Compile
+        run: python3 -m compileall -q rj_purchase_approval rj_purchase_approval_stock
+
+      - name: Ruff
+        run: pipx run ruff check .
+
+      - name: Check the French translation
+        run: msgfmt --check-format -o /dev/null rj_purchase_approval/i18n/fr.po
+
+  # Whole test suite on Odoo 19, in the odoo-multiverse lab: the module alone,
+  # then again with Inventory (rj_purchase_approval_stock reruns every test).
+  tests:
+    name: tests
+    needs: lint
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      LAB: ${{ runner.temp }}/odoo-multiverse
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Get the odoo-multiverse lab
+        run: git clone --depth 1 https://github.com/rjvdev/odoo-multiverse.git "$LAB"
+
+      - name: Start Odoo 19
+        working-directory: ${{ runner.temp }}/odoo-multiverse
+        run: ./odoomv up 19
+
+      - name: Link the modules
+        working-directory: ${{ runner.temp }}/odoo-multiverse
+        run: |
+          ./odoomv link 19 "$GITHUB_WORKSPACE/rj_purchase_approval"
+          ./odoomv link 19 "$GITHUB_WORKSPACE/rj_purchase_approval_stock"
+
+      - name: Test rj_purchase_approval
+        working-directory: ${{ runner.temp }}/odoo-multiverse
+        run: ./odoomv test 19 rj_purchase_approval
+
+      - name: Test rj_purchase_approval_stock (whole suite with Inventory)
+        working-directory: ${{ runner.temp }}/odoo-multiverse
+        run: ./odoomv test 19 rj_purchase_approval_stock
+
+      - name: Odoo logs on failure
+        if: failure()
+        working-directory: ${{ runner.temp }}/odoo-multiverse
+        run: ./odoomv logs 19
+
+      - name: Stop the lab
+        if: always()
+        working-directory: ${{ runner.temp }}/odoo-multiverse
+        run: ./odoomv down

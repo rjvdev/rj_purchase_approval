@@ -132,7 +132,7 @@ par un test (74 tests, 75 avec l'Inventaire) :
 4. L'e-mail est envoyé par le superutilisateur et rattaché à aucun document : l'acheteur ne peut plus lire
    le lien de son approbateur dans `mail.message` (test vérifié en réintroduisant l'ancien envoi : il échoue).
 5. Une seule relance du circuit par enregistrement, même si plusieurs lignes changent.
-6. **Décision prise par l'agent, à valider** : la personne qui soumet la commande (ou déclenche une modification)
+6. **Décision du 07/12/2026** : la personne qui soumet la commande (ou déclenche une modification)
    est exclue des approbateurs comme l'auteur et l'acheteur ; sans approbation, la limite d'achat de l'acheteur
    **et** celle du soumetteur doivent couvrir la commande ; un approbateur devenu acheteur ne peut plus décider.
 7. L'empreinte couvre aussi acheteur, société, date, analytique : un changement de critère relance le circuit.
@@ -147,3 +147,9 @@ historique fournisseur par société, clic e-mail signé par l'approbateur (pas 
 ligne à quantité 0 (réception hors commande) non comptée comme nouveau produit.
 
 Reste ouvert pour la publication : icône, `static/description/index.html` et captures (Apps Store).
+
+## 10. Publication (07/12/2026)
+
+Dépôt public `rjvdev/rj_purchase_approval`, licence **MIT** (au lieu de LGPL-3 prévue au cahier des charges ;
+manifeste : « Other OSI approved licence »). Branche `main` protégée : PR obligatoire, CI `lint` et `tests` requise
+(suite complète sur Odoo 19 avec le labo odoo-multiverse), fusion par squash.

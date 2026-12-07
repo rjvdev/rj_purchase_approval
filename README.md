@@ -1,6 +1,6 @@
 # Purchase Approval for Odoo 19
 
-Free (LGPL-3) multi-level approval of purchase orders for Odoo 19, Community and Enterprise.
+Free (MIT) multi-level approval of purchase orders for Odoo 19, Community and Enterprise.
 It replaces the native double validation (one threshold, two levels) with rules, approval steps,
 signing limits and approval by email.
 
@@ -76,6 +76,10 @@ odoomv test 19 rj_purchase_approval
 odoomv test 19 rj_purchase_approval_stock
 ```
 
-The second command runs the whole suite again with Inventory installed.
+The second command runs the whole suite again with Inventory installed. The CI does the same on every pull request.
+
+## License
+
+MIT, see [LICENSE](LICENSE). Security issues: see [SECURITY.md](SECURITY.md).
 
 Specification and design (French): `docs/cahier-des-charges.md`, `docs/benchmark.md`, `docs/conception.md`.
