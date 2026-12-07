@@ -7,6 +7,7 @@ class PurchaseOrderLine(models.Model):
     _inherit = "purchase.order.line"
 
     approved = fields.Boolean(copy=False, readonly=True, help="The line was part of the last approval.")
+    approved_product_id = fields.Many2one("product.product", copy=False, readonly=True)
     approved_qty = fields.Float(copy=False, readonly=True, digits="Product Unit")
     approved_price_unit = fields.Float(copy=False, readonly=True, digits="Product Price")
 

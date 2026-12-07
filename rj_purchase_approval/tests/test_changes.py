@@ -112,6 +112,13 @@ class TestChangesAfterConfirmation(PurchaseApprovalCommon):
         order.with_user(self.buyer).order_line.price_unit = 1490
         self.assertEqual(order.approval_state, "change_pending")
 
+    def test_replaced_product_needs_approval(self):
+        """Replacing the product of an approved line (through the API) is a new product."""
+        order = self._approved_order()
+        other = self.env["product.product"].create({"name": "Other desk", "purchase_method": "purchase"})
+        order.order_line.with_user(self.buyer).write({"product_id": other.id, "price_unit": 1000})
+        self.assertEqual(order.approval_state, "change_pending")
+
     def test_line_without_quantity_is_not_a_new_product(self):
         """A product received without being ordered adds a line at 0: no approval."""
         order = self._approved_order()

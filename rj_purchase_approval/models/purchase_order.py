@@ -26,12 +26,16 @@ ORDER_TRACKED_FIELDS = {"partner_id", "currency_id", "order_line", "user_id", "c
 LINE_TRACKED_FIELDS = {
     "product_id", "product_qty", "price_unit", "tax_ids", "discount", "product_uom_id", "analytic_distribution",
 }
+# Context value marking the line writes of an order save, checked once at the
+# end of the save. A Python object, so that no RPC client can send it.
+DEFER_CHECK = object()
+
 # Fields only the module itself (in sudo) may write.
 ORDER_PROTECTED_FIELDS = {
     "approval_state", "approval_rule_id", "approval_cycle", "approval_fingerprint",
     "approval_requester_id", "approved_amount", "approved_partner_id",
 }
-LINE_PROTECTED_FIELDS = {"approved", "approved_qty", "approved_price_unit"}
+LINE_PROTECTED_FIELDS = {"approved", "approved_qty", "approved_price_unit", "approved_product_id"}
 
 
 def check_protected_fields(records, vals_list, protected):
@@ -457,6 +461,7 @@ class PurchaseOrder(models.Model):
             for line in order.order_line.filtered(lambda line: not line.display_type):
                 line.write({
                     "approved": True,
+                    "approved_product_id": line.product_id.id,
                     "approved_qty": line.product_qty,
                     "approved_price_unit": line.price_unit,
                 })
@@ -472,9 +477,11 @@ class PurchaseOrder(models.Model):
         if self.approved_partner_id and self.partner_id != self.approved_partner_id:
             return True
         lines = self.order_line.filtered(lambda line: not line.display_type and line.product_id)
-        approved_products = lines.filtered("approved").product_id
+        # A line whose product was replaced counts as a new line.
+        approved_lines = lines.filtered(lambda line: line.approved and line.product_id == line.approved_product_id)
+        approved_products = approved_lines.product_id
         # Lines without quantity (a product received without being ordered) add nothing.
-        new_lines = lines.filtered(lambda line: not line.approved and line.product_qty)
+        new_lines = (lines - approved_lines).filtered(lambda line: line.product_qty)
         if any(line.product_id not in approved_products for line in new_lines):
             return True
         tolerance = self.company_id.po_approval_change_tolerance or 0.0
@@ -488,7 +495,7 @@ class PurchaseOrder(models.Model):
         if self.approved_partner_id and self.partner_id != self.approved_partner_id:
             rows.append((_("Vendor"), self.approved_partner_id.name, self.partner_id.name))
         for line in self.order_line.filtered(lambda line: not line.display_type and line.product_id):
-            if not line.approved:
+            if not line.approved or line.product_id != line.approved_product_id:
                 rows.append((line.product_id.display_name, _("New line"),
                              f"{line.product_qty:g} x {format_amount(self.env, line.price_unit, self.currency_id)}"))
                 continue
@@ -515,7 +522,7 @@ class PurchaseOrder(models.Model):
 
     def _approval_on_change(self):
         """Called after a write that may change what was approved."""
-        if self._approval_skip_check() or self.env.context.get("purchase_approval_defer"):
+        if self._approval_skip_check() or self.env.context.get("purchase_approval_defer") is DEFER_CHECK:
             return
         for order in self.sudo():
             if not order.company_id.po_approval_enabled:
@@ -587,7 +594,7 @@ class PurchaseOrder(models.Model):
         if not ORDER_TRACKED_FIELDS & set(vals) or self._approval_skip_check():
             return super().write(vals)
         # The line writes of this save are checked once, below.
-        res = super(PurchaseOrder, self.with_context(purchase_approval_defer=True)).write(vals)
+        res = super(PurchaseOrder, self.with_context(purchase_approval_defer=DEFER_CHECK)).write(vals)
         self._approval_on_change()
         return res
 

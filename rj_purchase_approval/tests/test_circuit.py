@@ -251,6 +251,8 @@ class TestCircuit(PurchaseApprovalCommon):
             order.with_user(self.buyer).write({"approval_state": "approved"})
         with self.assertRaises(AccessError):
             order.order_line.with_user(self.buyer).write({"approved": True})
-        # The internal flag is ignored outside sudo: the change still restarts the circuit.
+        # The internal flags are ignored when sent by a client: the change still restarts the circuit.
         order.with_user(self.buyer).with_context(purchase_approval_no_check=True).order_line.product_qty = 5
         self.assertEqual(order.approval_cycle, 2)
+        order.with_user(self.buyer).with_context(purchase_approval_defer=True).order_line.product_qty = 6
+        self.assertEqual(order.approval_cycle, 3)

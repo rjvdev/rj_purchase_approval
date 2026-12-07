@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20261102\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-07 04:30+0000\n"
-"PO-Revision-Date: 2026-12-07 04:30+0000\n"
+"POT-Creation-Date: 2026-12-07 04:50+0000\n"
+"PO-Revision-Date: 2026-12-07 04:50+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -344,6 +344,11 @@ msgstr ""
 #. module: rj_purchase_approval
 #: model:ir.model.fields,field_description:rj_purchase_approval.field_purchase_order_line__approved_price_unit
 msgid "Approved Price Unit"
+msgstr ""
+
+#. module: rj_purchase_approval
+#: model:ir.model.fields,field_description:rj_purchase_approval.field_purchase_order_line__approved_product_id
+msgid "Approved Product"
 msgstr ""
 
 #. module: rj_purchase_approval
