@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="purchase_approval_decision_wizard_view_form" model="ir.ui.view">
+        <field name="name">purchase.approval.decision.wizard.form</field>
+        <field name="model">purchase.approval.decision.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <field name="order_id" invisible="1"/>
+                <field name="approval_state" invisible="1"/>
+                <div invisible="approval_state != 'change_pending'">
+                    <h5>Change to approve</h5>
+                    <field name="change_summary" nolabel="1"/>
+                </div>
+                <group>
+                    <field name="decision" widget="radio"/>
+                    <field name="refusal_reason_id" invisible="decision != 'refuse'"
+                           required="decision == 'refuse'" options="{'no_create': True}"/>
+                    <field name="comment_required" invisible="1"/>
+                    <field name="comment" required="comment_required"
+                           placeholder="Optional comment for the buyer"/>
+                </group>
+                <footer>
+                    <button name="action_confirm" type="object" string="Confirm" class="btn-primary" data-hotkey="q"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

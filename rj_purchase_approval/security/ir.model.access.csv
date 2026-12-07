@@ -1,0 +1,11 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_purchase_approval_rule_user,purchase.approval.rule user,model_purchase_approval_rule,purchase.group_purchase_user,1,0,0,0
+access_purchase_approval_rule_manager,purchase.approval.rule manager,model_purchase_approval_rule,purchase.group_purchase_manager,1,1,1,1
+access_purchase_approval_rule_step_user,purchase.approval.rule.step user,model_purchase_approval_rule_step,purchase.group_purchase_user,1,0,0,0
+access_purchase_approval_rule_step_manager,purchase.approval.rule.step manager,model_purchase_approval_rule_step,purchase.group_purchase_manager,1,1,1,1
+access_purchase_approval_limit_user,purchase.approval.limit user,model_purchase_approval_limit,purchase.group_purchase_user,1,0,0,0
+access_purchase_approval_limit_manager,purchase.approval.limit manager,model_purchase_approval_limit,purchase.group_purchase_manager,1,1,1,1
+access_purchase_approval_refusal_reason_employee,purchase.approval.refusal.reason employee,model_purchase_approval_refusal_reason,base.group_user,1,0,0,0
+access_purchase_approval_refusal_reason_manager,purchase.approval.refusal.reason manager,model_purchase_approval_refusal_reason,purchase.group_purchase_manager,1,1,1,1
+access_purchase_approval_review_employee,purchase.approval.review employee,model_purchase_approval_review,base.group_user,1,0,0,0
+access_purchase_approval_decision_wizard_employee,purchase.approval.decision.wizard employee,model_purchase_approval_decision_wizard,base.group_user,1,1,1,0

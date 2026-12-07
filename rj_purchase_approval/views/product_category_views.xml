@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="product_category_form_view_inherit_approval" model="ir.ui.view">
+        <field name="name">product.category.form.approval</field>
+        <field name="model">product.category</field>
+        <field name="inherit_id" ref="product.product_category_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='parent_id']" position="after">
+                <field name="purchase_approval_investment"
+                       groups="rj_purchase_approval.group_purchase_approval_advanced"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

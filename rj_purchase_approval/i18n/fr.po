@@ -1,0 +1,1824 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* rj_purchase_approval
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0-20261102\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-07 04:30+0000\n"
+"PO-Revision-Date: 2026-12-07 04:30+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#. module: rj_purchase_approval
+#. odoo-python
+#: code:addons/rj_purchase_approval/models/purchase_order.py:0
+msgid "%(approvers)s cannot open purchase orders and approval by email is disabled. Give them access to Purchase or enable approval by email."
+msgstr "%(approvers)s ne peuvent pas ouvrir les commandes d'achat et la validation par e-mail est désactivée. Donnez-leur l'accès aux Achats ou activez la validation par e-mail."
+
+#. module: rj_purchase_approval
+#. odoo-python
+#: code:addons/rj_purchase_approval/models/purchase_approval_rule_step.py:0
+msgid "%(who)s approve (%(count)s approvals)"
+msgstr "%(who)s valident (%(count)s approbations)"
+
+#. module: rj_purchase_approval
+#. odoo-python
+#: code:addons/rj_purchase_approval/models/purchase_approval_rule_step.py:0
+msgid "%s approve (all of them)"
+msgstr "%s valident (tous)"
+
+#. module: rj_purchase_approval
+#. odoo-python
+#: code:addons/rj_purchase_approval/models/purchase_approval_rule_step.py:0
+msgid "%s approves"
+msgstr "%s valide"
+
+#. module: rj_purchase_approval
+#: model:mail.template,body_html:rj_purchase_approval.mail_template_purchase_approval_request
+msgid ""
+"<div style=\"margin: 0px; padding: 0px;\">\n"
+"    <p style=\"margin: 0px; padding: 0px; font-size: 13px;\">\n"
+"        Hello <t t-out=\"object.partner_id.name or ''\">Marc</t>,\n"
+"        <br/><br/>\n"
+"        <t t-if=\"object.kind == 'change'\">\n"
+"            The confirmed purchase order <strong t-out=\"object.order_id.name or ''\">P00012</strong> was modified beyond the approved amount. Your approval is requested for the change.\n"
+"        </t>\n"
+"        <t t-else=\"\">\n"
+"            Your approval is requested for the purchase order <strong t-out=\"object.order_id.name or ''\">P00012</strong>.\n"
+"        </t>\n"
+"    </p>\n"
+"    <table style=\"margin-top: 16px; font-size: 13px; border-collapse: collapse;\">\n"
+"        <tr><td style=\"padding: 2px 12px 2px 0;\">Vendor</td><td><strong t-out=\"object.order_id.partner_id.name or ''\">Wood Corner</strong></td></tr>\n"
+"        <tr><td style=\"padding: 2px 12px 2px 0;\">Untaxed amount</td><td><strong t-out=\"format_amount(object.order_id.amount_untaxed, object.order_id.currency_id) or ''\">$ 10.00</strong></td></tr>\n"
+"        <tr><td style=\"padding: 2px 12px 2px 0;\">Total</td><td t-out=\"format_amount(object.order_id.amount_total, object.order_id.currency_id) or ''\">$ 11.50</td></tr>\n"
+"        <tr><td style=\"padding: 2px 12px 2px 0;\">Buyer</td><td t-out=\"object.order_id.user_id.name or ''\">Mitchell Admin</td></tr>\n"
+"        <tr><td style=\"padding: 2px 12px 2px 0;\">Step</td><td t-out=\"object.step_name or ''\">Finance Director</td></tr>\n"
+"        <tr t-if=\"object.rule_id\"><td style=\"padding: 2px 12px 2px 0;\">Rule</td><td t-out=\"object.rule_id.name or ''\">Large purchases</td></tr>\n"
+"    </table>\n"
+"    <t t-if=\"object.kind == 'change'\">\n"
+"        <div style=\"margin-top: 16px; font-size: 13px;\" t-out=\"object.order_id.approval_change_summary or ''\"/>\n"
+"    </t>\n"
+"    <t t-else=\"\">\n"
+"        <table style=\"margin-top: 16px; font-size: 13px; border-collapse: collapse; width: 100%;\">\n"
+"            <tr t-foreach=\"object.order_id.order_line.filtered(lambda l: not l.display_type)[:5]\" t-as=\"line\">\n"
+"                <td style=\"padding: 2px 8px 2px 0; border-bottom: 1px solid #eee;\" t-out=\"line.name or ''\">Desk</td>\n"
+"                <td style=\"padding: 2px 8px; border-bottom: 1px solid #eee; text-align: right;\" t-out=\"'%g' % line.product_qty\">1</td>\n"
+"                <td style=\"padding: 2px 0 2px 8px; border-bottom: 1px solid #eee; text-align: right;\" t-out=\"format_amount(line.price_subtotal, object.order_id.currency_id) or ''\">$ 10.00</td>\n"
+"            </tr>\n"
+"        </table>\n"
+"    </t>\n"
+"    <div style=\"margin: 24px 0px 16px 0px;\">\n"
+"        <a t-att-href=\"ctx.get('approve_url')\" style=\"background-color: #28a745; padding: 10px 20px; text-decoration: none; color: #fff; border-radius: 5px; font-size: 14px; margin-right: 8px;\">Approve</a>\n"
+"        <a t-att-href=\"ctx.get('refuse_url')\" style=\"background-color: #dc3545; padding: 10px 20px; text-decoration: none; color: #fff; border-radius: 5px; font-size: 14px;\">Refuse</a>\n"
+"    </div>\n"
+"    <p style=\"font-size: 12px; color: #666;\">\n"
+"        Approve records your decision at once. Refuse opens a page to give the reason or to send the order back for correction.\n"
+"        These links are personal and can be used only once.\n"
+"        <t t-if=\"object.user_id\"><br/>You can also <a t-att-href=\"ctx.get('order_url')\">open the order in Odoo</a>.</t>\n"
+"    </p>\n"
+"</div>\n"
+"        "
+msgstr ""
+"<div style=\"margin: 0px; padding: 0px;\">\n"
+"    <p style=\"margin: 0px; padding: 0px; font-size: 13px;\">\n"
+"        Bonjour <t t-out=\"object.partner_id.name or ''\">Marc</t>,\n"
+"        <br/><br/>\n"
+"        <t t-if=\"object.kind == 'change'\">\n"
+"            La commande d'achat confirmée <strong t-out=\"object.order_id.name or ''\">P00012</strong> a été modifiée au-delà du montant approuvé. Votre approbation est demandée pour cette modification.\n"
+"        </t>\n"
+"        <t t-else=\"\">\n"
+"            Votre approbation est demandée pour la commande d'achat <strong t-out=\"object.order_id.name or ''\">P00012</strong>.\n"
+"        </t>\n"
+"    </p>\n"
+"    <table style=\"margin-top: 16px; font-size: 13px; border-collapse: collapse;\">\n"
+"        <tr><td style=\"padding: 2px 12px 2px 0;\">Fournisseur</td><td><strong t-out=\"object.order_id.partner_id.name or ''\">Wood Corner</strong></td></tr>\n"
+"        <tr><td style=\"padding: 2px 12px 2px 0;\">Montant HT</td><td><strong t-out=\"format_amount(object.order_id.amount_untaxed, object.order_id.currency_id) or ''\">$ 10.00</strong></td></tr>\n"
+"        <tr><td style=\"padding: 2px 12px 2px 0;\">Total</td><td t-out=\"format_amount(object.order_id.amount_total, object.order_id.currency_id) or ''\">$ 11.50</td></tr>\n"
+"        <tr><td style=\"padding: 2px 12px 2px 0;\">Acheteur</td><td t-out=\"object.order_id.user_id.name or ''\">Mitchell Admin</td></tr>\n"
+"        <tr><td style=\"padding: 2px 12px 2px 0;\">Étape</td><td t-out=\"object.step_name or ''\">Finance Director</td></tr>\n"
+"        <tr t-if=\"object.rule_id\"><td style=\"padding: 2px 12px 2px 0;\">Règle</td><td t-out=\"object.rule_id.name or ''\">Large purchases</td></tr>\n"
+"    </table>\n"
+"    <t t-if=\"object.kind == 'change'\">\n"
+"        <div style=\"margin-top: 16px; font-size: 13px;\" t-out=\"object.order_id.approval_change_summary or ''\"/>\n"
+"    </t>\n"
+"    <t t-else=\"\">\n"
+"        <table style=\"margin-top: 16px; font-size: 13px; border-collapse: collapse; width: 100%;\">\n"
+"            <tr t-foreach=\"object.order_id.order_line.filtered(lambda l: not l.display_type)[:5]\" t-as=\"line\">\n"
+"                <td style=\"padding: 2px 8px 2px 0; border-bottom: 1px solid #eee;\" t-out=\"line.name or ''\">Desk</td>\n"
+"                <td style=\"padding: 2px 8px; border-bottom: 1px solid #eee; text-align: right;\" t-out=\"'%g' % line.product_qty\">1</td>\n"
+"                <td style=\"padding: 2px 0 2px 8px; border-bottom: 1px solid #eee; text-align: right;\" t-out=\"format_amount(line.price_subtotal, object.order_id.currency_id) or ''\">$ 10.00</td>\n"
+"            </tr>\n"
+"        </table>\n"
+"    </t>\n"
+"    <div style=\"margin: 24px 0px 16px 0px;\">\n"
+"        <a t-att-href=\"ctx.get('approve_url')\" style=\"background-color: #28a745; padding: 10px 20px; text-decoration: none; color: #fff; border-radius: 5px; font-size: 14px; margin-right: 8px;\">Approuver</a>\n"
+"        <a t-att-href=\"ctx.get('refuse_url')\" style=\"background-color: #dc3545; padding: 10px 20px; text-decoration: none; color: #fff; border-radius: 5px; font-size: 14px;\">Refuser</a>\n"
+"    </div>\n"
+"    <p style=\"font-size: 12px; color: #666;\">\n"
+"        Approuver enregistre votre décision immédiatement. Refuser ouvre une page pour indiquer le motif ou renvoyer la commande en correction.\n"
+"        Ces liens sont personnels et ne servent qu'une fois.\n"
+"        <t t-if=\"object.user_id\"><br/>Vous pouvez aussi <a t-att-href=\"ctx.get('order_url')\">ouvrir la commande dans Odoo</a>.</t>\n"
+"    </p>\n"
+"</div>\n"
+"        "
+
+#. module: rj_purchase_approval
+#: model_terms:ir.ui.view,arch_db:rj_purchase_approval.approval_page
+msgid "<option value=\"\">Choose a reason...</option>"
+msgstr "<option value=\"\">Choisissez un motif...</option>"
+
+#. module: rj_purchase_approval
+#: model_terms:ir.ui.view,arch_db:rj_purchase_approval.purchase_order_form_inherit_approval
+msgid ""
+"<span invisible=\"approval_state != 'change_pending'\">The change of this order must be approved. Receipts and bills are blocked until then. </span>\n"
+"                    Waiting for the approval of"
+msgstr ""
+"<span invisible=\"approval_state != 'change_pending'\">La modification de cette commande doit être approuvée. Les réceptions et les factures sont bloquées jusque-là. </span>\n"
+"                    En attente de l'approbation de"
+
+#. module: rj_purchase_approval
+#: model_terms:ir.ui.view,arch_db:rj_purchase_approval.res_config_settings_view_form_purchase_approval
+msgid "A confirmed order can grow by this percentage without a new approval"
+msgstr "Une commande confirmée peut augmenter de ce pourcentage sans nouvelle approbation"
+
+#. module: rj_purchase_approval
+#: model:ir.model.fields,help:rj_purchase_approval.field_res_company__po_approval_change_tolerance
+#: model:ir.model.fields,help:rj_purchase_approval.field_res_config_settings__po_approval_change_tolerance
+msgid "A confirmed order can increase by this percentage of its last approved amount without a new approval."
+msgstr "Une commande confirmée peut augmenter de ce pourcentage de son dernier montant approuvé sans nouvelle approbation."
+
+#. module: rj_purchase_approval
+#: model:ir.model.fields,help:rj_purchase_approval.field_purchase_approval_rule__analytic_account_ids
+msgid "A line of the order is charged to one of these analytic accounts."
+msgstr "Une ligne de la commande est imputée à l'un de ces comptes analytiques."
+
+#. module: rj_purchase_approval
+#: model_terms:ir.actions.act_window,help:rj_purchase_approval.action_purchase_approval_rule
+msgid ""
+"A rule says when an order must be approved and who approves it.\n"
+"               Rules are checked in order of priority; the first matching rule applies.\n"
+"               An order matching no rule is confirmed directly."
+msgstr ""
+"Une règle dit quand une commande doit être approuvée et qui l'approuve.\n"
+"               Les règles sont vérifiées par ordre de priorité ; la première qui correspond s'applique.\n"
+"               Une commande qui ne correspond à aucune règle est confirmée directement."
+
+#. module: rj_purchase_approval
+#. odoo-python
+#: code:addons/rj_purchase_approval/models/purchase_approval_limit.py:0
+msgid "A signing limit applies either to an employee or to a job position."
+msgstr "Une limite de signature s'applique soit à un employé, soit à un poste."
+
+#. module: rj_purchase_approval
+#: model:ir.model.fields,field_description:rj_purchase_approval.field_purchase_approval_refusal_reason__active
+#: model:ir.model.fields,field_description:rj_purchase_approval.field_purchase_approval_rule__active
+msgid "Active"
+msgstr "Actif"
+
+#. module: rj_purchase_approval
+#: model:ir.model.fields,field_description:rj_purchase_approval.field_purchase_approval_review__activity_id
+msgid "Activity"
+msgstr "Activité"
+
+#. module: rj_purchase_approval
+#: model:ir.model.fields,field_description:rj_purchase_approval.field_res_config_settings__group_purchase_approval_advanced
+msgid "Advanced Approval Rules"
+msgstr "Règles d'approbation avancées"
+
+#. module: rj_purchase_approval
+#: model:res.groups,name:rj_purchase_approval.group_purchase_approval_advanced
+msgid "Advanced purchase approval rules"
+msgstr "Règles d'approbation des achats avancées"
+
+#. module: rj_purchase_approval
+#. odoo-python
+#: code:addons/rj_purchase_approval/models/purchase_order.py:0
+msgid "Already approved at a previous step."
+msgstr "Déjà approuvé à une étape précédente."
+
+#. module: rj_purchase_approval
+#. odoo-python
+#: code:addons/rj_purchase_approval/models/purchase_order.py:0
+msgid "Amount"
+msgstr "Montant"
+
+#. module: rj_purchase_approval
+#: model_terms:ir.ui.view,arch_db:rj_purchase_approval.res_config_settings_view_form_purchase_approval
+msgid "Amount used by the rules, and below which no approval is needed"
+msgstr "Montant utilisé par les règles, et seuil en dessous duquel aucune approbation n'est nécessaire"
+
+#. module: rj_purchase_approval
+#: model_terms:ir.ui.view,arch_db:rj_purchase_approval.res_config_settings_view_form_purchase_approval
+msgid "Amounts"
+msgstr "Montants"
+
+#. module: rj_purchase_approval
+#: model_terms:ir.ui.view,arch_db:rj_purchase_approval.purchase_order_form_inherit_approval
+msgid "An approver sent this order back for correction: see the Approval tab and the chatter."
+msgstr "Un approbateur a renvoyé cette commande en correction : voir l'onglet Approbation et le fil de discussion."
+
+#. module: rj_purchase_approval
+#: model:ir.model.fields,help:rj_purchase_approval.field_purchase_approval_rule_step__skip_if_approved
+msgid "An approver who already approved the order at a previous step is not asked again."
+msgstr "Un approbateur qui a déjà approuvé la commande à une étape précédente n'est pas sollicité de nouveau."
+
+#. module: rj_purchase_approval
+#: model:ir.model.fields,field_description:rj_purchase_approval.field_purchase_approval_rule__analytic_account_ids
+msgid "Analytic Accounts"
+msgstr "Comptes analytiques"
+
+#. module: rj_purchase_approval
+#. odoo-python
+#: code:addons/rj_purchase_approval/models/purchase_order.py:0
+#: model_terms:ir.ui.view,arch_db:rj_purchase_approval.purchase_order_form_inherit_approval
+msgid "Approval"
+msgstr "Approbation"
+
+#. module: rj_purchase_approval
+#: model:ir.model.fields,field_description:rj_purchase_approval.field_res_company__po_approval_amount_basis
+#: model:ir.model.fields,field_description:rj_purchase_approval.field_res_config_settings__po_approval_amount_basis
+msgid "Approval Amount Basis"
+msgstr "Montant de référence pour l'approbation"
+
+#. module: rj_purchase_approval
+#: model:ir.model.fields,field_description:rj_purchase_approval.field_purchase_order__approval_current_review_ids
+msgid "Approval Circuit"
+msgstr "Circuit d'approbation"
+
+#. module: rj_purchase_approval
+#: model:ir.model.fields,field_description:rj_purchase_approval.field_purchase_order__approval_cycle
+msgid "Approval Cycle"
+msgstr "Cycle d'approbation"
+
+#. module: rj_purchase_approval
+#: model:ir.model.fields,field_description:rj_purchase_approval.field_res_company__po_approval_exemption_amount
+#: model:ir.model.fields,field_description:rj_purchase_approval.field_res_config_settings__po_approval_exemption_amount
+msgid "Approval Exemption Threshold"
+msgstr "Seuil d'exemption d'approbation"
+
+#. module: rj_purchase_approval
+#: model:ir.model.fields,field_description:rj_purchase_approval.field_purchase_order__approval_fingerprint
+msgid "Approval Fingerprint"
+msgstr "Empreinte d'approbation"
+
+#. module: rj_purchase_approval
+#: model:ir.actions.act_window,name:rj_purchase_approval.action_purchase_approval_review
+#: model:ir.model.fields,field_description:rj_purchase_approval.field_purchase_order__approval_review_ids
+#: model:ir.ui.menu,name:rj_purchase_approval.menu_purchase_approval_review
+msgid "Approval History"
+msgstr "Historique des approbations"
+
+#. module: rj_purchase_approval
+#: model:ir.model.fields,field_description:rj_purchase_approval.field_res_company__po_approval_link_days
+#: model:ir.model.fields,field_description:rj_purchase_approval.field_res_config_settings__po_approval_link_days
+msgid "Approval Link Validity (days)"
+msgstr "Validité des liens d'approbation (jours)"
+
+#. module: rj_purchase_approval
+#: model:ir.model.fields,field_description:rj_purchase_approval.field_purchase_order__approval_rule_id
+msgid "Approval Rule"
+msgstr "Règle d'approbation"
+
+#. module: rj_purchase_approval
+#: model:ir.actions.act_window,name:rj_purchase_approval.action_purchase_approval_rule
+#: model:ir.ui.menu,name:rj_purchase_approval.menu_purchase_approval_rule
+#: model_terms:ir.ui.view,arch_db:rj_purchase_approval.res_config_settings_view_form_purchase_approval
+msgid "Approval Rules"
+msgstr "Règles d'approbation"
+
+#. module: rj_purchase_approval
+#: model:ir.model.fields,field_description:rj_purchase_approval.field_purchase_approval_decision_wizard__approval_state
+#: model:ir.model.fields,field_description:rj_purchase_approval.field_purchase_order__approval_state
+msgid "Approval Status"
+msgstr "État de l'approbation"
+
+#. module: rj_purchase_approval
+#: model:ir.model.fields,field_description:rj_purchase_approval.field_purchase_approval_rule__step_ids
+msgid "Approval Steps"
+msgstr "Étapes d'approbation"
+
+#. module: rj_purchase_approval
+#: model:ir.model.fields,field_description:rj_purchase_approval.field_res_company__po_approval_email
+#: model:ir.model.fields,field_description:rj_purchase_approval.field_res_config_settings__po_approval_email
+msgid "Approval by Email"
+msgstr "Approbation par e-mail"
+
+#. module: rj_purchase_approval
+#: model_terms:ir.ui.view,arch_db:rj_purchase_approval.approval_order_summary
+#: model_terms:ir.ui.view,arch_db:rj_purchase_approval.purchase_order_form_inherit_approval
+msgid "Approval circuit"
+msgstr "Circuit d'approbation"
+
+#. module: rj_purchase_approval
+#. odoo-python
+#: code:addons/rj_purchase_approval/models/purchase_order.py:0
+msgid "Approval requested (rule: %s)."
+msgstr "Approbation demandée (règle : %s)."
+
+#. module: rj_purchase_approval
+#: model:ir.ui.menu,name:rj_purchase_approval.menu_purchase_approval_config
+#: model_terms:ir.ui.view,arch_db:rj_purchase_approval.res_config_settings_view_form_purchase_approval
+msgid "Approvals"
+msgstr "Approbations"
+
+#. module: rj_purchase_approval
+#: model:ir.model.fields,field_description:rj_purchase_approval.field_purchase_approval_rule_step__min_approvals
+msgid "Approvals Required"
+msgstr "Approbations requises"
+
+#. module: rj_purchase_approval
+#: model:ir.actions.server,name:rj_purchase_approval.action_server_purchase_approval_approve
+#: model:ir.model.fields.selection,name:rj_purchase_approval.selection__purchase_approval_decision_wizard__decision__approve
+#: model_terms:ir.ui.view,arch_db:rj_purchase_approval.purchase_order_form_inherit_approval
+msgid "Approve"
+msgstr "Approuver"
+
+#. module: rj_purchase_approval
+#. odoo-python
+#: code:addons/rj_purchase_approval/models/purchase_approval_review.py:0
+msgid "Approve %s"
+msgstr "Approuver %s"
+
+#. module: rj_purchase_approval
+#: model_terms:ir.ui.view,arch_db:rj_purchase_approval.res_config_settings_view_form_purchase_approval
+msgid "Approve orders with rules, approval steps and signing limits"
+msgstr "Faire approuver les commandes selon des règles, des étapes et des limites de signature"
+
+#. module: rj_purchase_approval
+#. odoo-python
+#: code:addons/rj_purchase_approval/models/purchase_approval_review.py:0
+msgid "Approve the change of %s"
+msgstr "Approuver la modification de %s"
+
+#. module: rj_purchase_approval
+#: model:mail.activity.type,summary:rj_purchase_approval.mail_activity_type_purchase_approval
+msgid "Approve the purchase order"
+msgstr "Approuver la commande d'achat"
+
+#. module: rj_purchase_approval
+#. odoo-python
+#: code:addons/rj_purchase_approval/models/purchase_order.py:0
+#: model:ir.model.fields,field_description:rj_purchase_approval.field_purchase_order_line__approved
+#: model:ir.model.fields.selection,name:rj_purchase_approval.selection__purchase_approval_review__state__approved
+#: model:ir.model.fields.selection,name:rj_purchase_approval.selection__purchase_order__approval_state__approved
+msgid "Approved"
+msgstr "Approuvé"
+
+#. module: rj_purchase_approval
+#: model:ir.model.fields,field_description:rj_purchase_approval.field_purchase_approval_rule_step__approver_type
+msgid "Approved By"
+msgstr "Approuvé par"
+
+#. module: rj_purchase_approval
+#: model:ir.model.fields,field_description:rj_purchase_approval.field_purchase_order__approved_partner_id
+msgid "Approved Partner"
+msgstr "Fournisseur approuvé"
+
+#. module: rj_purchase_approval
+#: model:ir.model.fields,field_description:rj_purchase_approval.field_purchase_order_line__approved_price_unit
+msgid "Approved Price Unit"
+msgstr "Prix unitaire approuvé"
+
+#. module: rj_purchase_approval
+#: model:ir.model.fields,field_description:rj_purchase_approval.field_purchase_order_line__approved_qty
+msgid "Approved Qty"
+msgstr "Quantité approuvée"
+
+#. module: rj_purchase_approval
+#. odoo-python
+#: code:addons/rj_purchase_approval/models/purchase_approval_review.py:0
+msgid "Approved by %(approver)s (%(step)s, %(channel)s)"
+msgstr "Approuvé par %(approver)s (%(step)s, %(channel)s)"
+
+#. module: rj_purchase_approval
+#: model:ir.model.fields,field_description:rj_purchase_approval.field_purchase_approval_review__user_id
+#: model_terms:ir.ui.view,arch_db:rj_purchase_approval.purchase_approval_review_view_list
+#: model_terms:ir.ui.view,arch_db:rj_purchase_approval.purchase_approval_review_view_search
+#: model_terms:ir.ui.view,arch_db:rj_purchase_approval.purchase_order_form_inherit_approval
+msgid "Approver"
+msgstr "Approbateur"
+
+#. module: rj_purchase_approval
+#: model:ir.model.fields,field_description:rj_purchase_approval.field_purchase_approval_review__partner_id
+msgid "Approver Contact"
+msgstr "Contact de l'approbateur"
+
+#. module: rj_purchase_approval
+#: model_terms:ir.ui.view,arch_db:rj_purchase_approval.res_config_settings_view_form_purchase_approval
+msgid "Approvers receive an email with Approve and Refuse buttons, even without an Odoo account"
+msgstr "Les approbateurs reçoivent un e-mail avec les boutons Approuver et Refuser, même sans compte Odoo"
+
+#. module: rj_purchase_approval
+#: model_terms:ir.ui.view,arch_db:rj_purchase_approval.purchase_approval_rule_view_form
+#: model_terms:ir.ui.view,arch_db:rj_purchase_approval.purchase_approval_rule_view_search
+msgid "Archived"
+msgstr "Archivé"
+
+#. module: rj_purchase_approval
+#: model:ir.model.fields.selection,name:rj_purchase_approval.selection__purchase_approval_review__channel__auto
+msgid "Automatic"
+msgstr "Automatique"
+
+#. module: rj_purchase_approval
+#: model_terms:ir.ui.view,arch_db:rj_purchase_approval.approval_order_summary
+msgid "Buyer"
+msgstr "Acheteur"
+
+#. module: rj_purchase_approval
+#: model:ir.model.fields,field_description:rj_purchase_approval.field_purchase_approval_rule__department_ids
+msgid "Buyer Departments"
+msgstr "Départements de l'acheteur"
+
+#. module: rj_purchase_approval
+#: model:ir.model.fields.selection,name:rj_purchase_approval.selection__purchase_approval_rule_step__approver_type__manager
+msgid "Buyer's manager"
+msgstr "Responsable de l'acheteur"
+
+#. module: rj_purchase_approval
+#: model:ir.model.fields,field_description:rj_purchase_approval.field_purchase_approval_limit__approval_limit
+msgid "Can Approve Up To"
+msgstr "Peut approuver jusqu'à"
+
+#. module: rj_purchase_approval
+#: model_terms:ir.ui.view,arch_db:rj_purchase_approval.purchase_approval_decision_wizard_view_form
+msgid "Cancel"
+msgstr "Annuler"
+
+#. module: rj_purchase_approval
+#: model:ir.model.fields,field_description:rj_purchase_approval.field_res_company__po_approval_close_on_refusal
+#: model:ir.model.fields,field_description:rj_purchase_approval.field_res_config_settings__po_approval_close_on_refusal
+msgid "Cancel Refused Orders"
+msgstr "Annuler les commandes refusées"
+
+#. module: rj_purchase_approval
+#: model_terms:ir.ui.view,arch_db:rj_purchase_approval.res_config_settings_view_form_purchase_approval
+msgid "Cancel a refused order instead of setting it back to draft"
+msgstr "Annuler une commande refusée au lieu de la remettre en brouillon"
+
+#. module: rj_purchase_approval
+#: model:ir.model.fields,help:rj_purchase_approval.field_res_company__po_approval_close_on_refusal
+#: model:ir.model.fields,help:rj_purchase_approval.field_res_config_settings__po_approval_close_on_refusal
+msgid "Cancel a refused order instead of setting it back to draft."
+msgstr "Annuler une commande refusée au lieu de la remettre en brouillon."
+
+#. module: rj_purchase_approval
+#: model:ir.model.fields.selection,name:rj_purchase_approval.selection__purchase_approval_review__kind__change
+msgid "Change"
+msgstr "Modification"
+
+#. module: rj_purchase_approval
+#: model:ir.model.fields.selection,name:rj_purchase_approval.selection__purchase_order__approval_state__change_refused
+msgid "Change Refused"
+msgstr "Modification refusée"
+
+#. module: rj_purchase_approval
+#: model:ir.model.fields,field_description:rj_purchase_approval.field_res_company__po_approval_change_tolerance
+#: model:ir.model.fields,field_description:rj_purchase_approval.field_res_config_settings__po_approval_change_tolerance
+msgid "Change Tolerance (%)"
+msgstr "Tolérance de modification (%)"
+
+#. module: rj_purchase_approval
+#: model:ir.model.fields,field_description:rj_purchase_approval.field_purchase_approval_decision_wizard__change_summary
+#: model:ir.model.fields,field_description:rj_purchase_approval.field_purchase_order__approval_change_summary
+#: model:ir.model.fields.selection,name:rj_purchase_approval.selection__purchase_order__approval_state__change_pending
+msgid "Change to Approve"
+msgstr "Modification à approuver"
+
+#. module: rj_purchase_approval
+#: model:ir.model.fields.selection,name:rj_purchase_approval.selection__purchase_order__approval_state__change_to_correct
+msgid "Change to Correct"
+msgstr "Modification à corriger"
+
+#. module: rj_purchase_approval
+#: model_terms:ir.ui.view,arch_db:rj_purchase_approval.approval_order_summary
+#: model_terms:ir.ui.view,arch_db:rj_purchase_approval.purchase_approval_decision_wizard_view_form
+#: model_terms:ir.ui.view,arch_db:rj_purchase_approval.purchase_order_form_inherit_approval
+msgid "Change to approve"
+msgstr "Modification à approuver"
+
+#. module: rj_purchase_approval
+#: model_terms:ir.ui.view,arch_db:rj_purchase_approval.res_config_settings_view_form_purchase_approval
+msgid "Changes after confirmation"
+msgstr "Modifications après confirmation"
+
+#. module: rj_purchase_approval
+#: model:ir.model.fields,field_description:rj_purchase_approval.field_purchase_approval_review__channel
+msgid "Channel"
+msgstr "Canal"
+
+#. module: rj_purchase_approval
+#. odoo-python
+#: code:addons/rj_purchase_approval/models/purchase_approval_rule_step.py:0
+msgid "Choose a group for step %s."
+msgstr "Choisissez un groupe pour l'étape %s."
+
+#. module: rj_purchase_approval
+#. odoo-python
+#: code:addons/rj_purchase_approval/models/purchase_approval_review.py:0
+msgid "Choose a refusal reason."
+msgstr "Choisissez un motif de refus."
+
+#. module: rj_purchase_approval
+#. odoo-python
+#: code:addons/rj_purchase_approval/models/purchase_approval_rule_step.py:0
+msgid "Choose at least one external approver for step %s."
+msgstr "Choisissez au moins un approbateur externe pour l'étape %s."
+
+#. module: rj_purchase_approval
+#. odoo-python
+#: code:addons/rj_purchase_approval/models/purchase_approval_rule_step.py:0
+msgid "Choose at least one user for step %s."
+msgstr "Choisissez au moins un utilisateur pour l'étape %s."
+
+#. module: rj_purchase_approval
+#: model:ir.model.fields,field_description:rj_purchase_approval.field_purchase_approval_decision_wizard__comment
+#: model:ir.model.fields,field_description:rj_purchase_approval.field_purchase_approval_review__comment
+#: model_terms:ir.ui.view,arch_db:rj_purchase_approval.approval_page
+msgid "Comment"
+msgstr "Commentaire"
+
+#. module: rj_purchase_approval
+#: model:ir.model.fields,field_description:rj_purchase_approval.field_purchase_approval_decision_wizard__comment_required
+#: model:ir.model.fields,field_description:rj_purchase_approval.field_purchase_approval_refusal_reason__comment_required
+msgid "Comment Required"
+msgstr "Commentaire obligatoire"
+
+#. module: rj_purchase_approval
+#: model:ir.model,name:rj_purchase_approval.model_res_company
+msgid "Companies"
+msgstr "Sociétés"
+
+#. module: rj_purchase_approval
+#: model:ir.model.fields,field_description:rj_purchase_approval.field_purchase_approval_limit__company_id
+#: model:ir.model.fields,field_description:rj_purchase_approval.field_purchase_approval_review__company_id
+#: model:ir.model.fields,field_description:rj_purchase_approval.field_purchase_approval_rule__company_id
+#: model:ir.model.fields,field_description:rj_purchase_approval.field_purchase_approval_rule_step__company_id
+msgid "Company"
+msgstr "Société"
+
+#. module: rj_purchase_approval
+#: model:purchase.approval.refusal.reason,name:rj_purchase_approval.refusal_reason_quotes
+msgid "Comparative quotes missing"
+msgstr "Devis comparatifs manquants"
+
+#. module: rj_purchase_approval
+#: model:ir.model,name:rj_purchase_approval.model_res_config_settings
+msgid "Config Settings"
+msgstr "Paramètres de configuration"
+
+#. module: rj_purchase_approval
+#: model_terms:ir.ui.view,arch_db:rj_purchase_approval.purchase_approval_decision_wizard_view_form
+msgid "Confirm"
+msgstr "Confirmer"
+
+#. module: rj_purchase_approval
+#: model:ir.model.fields,field_description:rj_purchase_approval.field_res_company__po_approval_auto_confirm
+#: model:ir.model.fields,field_description:rj_purchase_approval.field_res_config_settings__po_approval_auto_confirm
+msgid "Confirm After Last Approval"
+msgstr "Confirmer après la dernière approbation"
+
+#. module: rj_purchase_approval
+#: model_terms:ir.ui.view,arch_db:rj_purchase_approval.purchase_order_form_inherit_approval
+msgid "Confirm Order"
+msgstr "Confirmer la commande"
+
+#. module: rj_purchase_approval
+#: model:ir.model.fields,help:rj_purchase_approval.field_res_company__po_approval_auto_confirm
+#: model:ir.model.fields,help:rj_purchase_approval.field_res_config_settings__po_approval_auto_confirm
+msgid "Confirm the order as soon as the last approval is given. Otherwise the buyer confirms it."
+msgstr "Confirmer la commande dès la dernière approbation. Sinon, l'acheteur la confirme."
+
+#. module: rj_purchase_approval
+#: model_terms:ir.ui.view,arch_db:rj_purchase_approval.res_config_settings_view_form_purchase_approval
+msgid "Confirm the order as soon as the last approver approves it"
+msgstr "Confirmer la commande dès que le dernier approbateur l'approuve"
+
+#. module: rj_purchase_approval
+#: model:ir.model.fields,help:rj_purchase_approval.field_purchase_approval_rule_step__partner_ids
+msgid "Contacts without an Odoo account. They approve from the email they receive."
+msgstr "Contacts sans compte Odoo. Ils approuvent depuis l'e-mail qu'ils reçoivent."
+
+#. module: rj_purchase_approval
+#: model_terms:ir.actions.act_window,help:rj_purchase_approval.action_purchase_approval_rule
+msgid "Create your first approval rule"
+msgstr "Créez votre première règle d'approbation"
+
+#. module: rj_purchase_approval
+#: model:ir.model.fields,field_description:rj_purchase_approval.field_purchase_approval_decision_wizard__create_uid
+#: model:ir.model.fields,field_description:rj_purchase_approval.field_purchase_approval_limit__create_uid
+#: model:ir.model.fields,field_description:rj_purchase_approval.field_purchase_approval_refusal_reason__create_uid
+#: model:ir.model.fields,field_description:rj_purchase_approval.field_purchase_approval_review__create_uid
+#: model:ir.model.fields,field_description:rj_purchase_approval.field_purchase_approval_rule__create_uid
+#: model:ir.model.fields,field_description:rj_purchase_approval.field_purchase_approval_rule_step__create_uid
+msgid "Created by"
+msgstr "Créé par"
+
+#. module: rj_purchase_approval
+#: model:ir.model.fields,field_description:rj_purchase_approval.field_purchase_approval_decision_wizard__create_date
+#: model:ir.model.fields,field_description:rj_purchase_approval.field_purchase_approval_limit__create_date
+#: model:ir.model.fields,field_description:rj_purchase_approval.field_purchase_approval_refusal_reason__create_date
+#: model:ir.model.fields,field_description:rj_purchase_approval.field_purchase_approval_review__create_date
+#: model:ir.model.fields,field_description:rj_purchase_approval.field_purchase_approval_rule__create_date
+#: model:ir.model.fields,field_description:rj_purchase_approval.field_purchase_approval_rule_step__create_date
+msgid "Created on"
+msgstr "Créé le"
+
+#. module: rj_purchase_approval
+#: model:ir.model.fields,field_description:rj_purchase_approval.field_purchase_approval_limit__currency_id
+#: model:ir.model.fields,field_description:rj_purchase_approval.field_purchase_approval_rule__currency_id
+msgid "Currency"
+msgstr "Devise"
+
+#. module: rj_purchase_approval
+#: model:ir.model.fields,field_description:rj_purchase_approval.field_purchase_approval_review__cycle
+msgid "Cycle"
+msgstr "Cycle"
+
+#. module: rj_purchase_approval
+#: model_terms:ir.ui.view,arch_db:rj_purchase_approval.purchase_approval_review_view_search
+msgid "Decided"
+msgstr "Décidé"
+
+#. module: rj_purchase_approval
+#: model:ir.model.fields,field_description:rj_purchase_approval.field_purchase_approval_decision_wizard__decision
+msgid "Decision"
+msgstr "Décision"
+
+#. module: rj_purchase_approval
+#: model:ir.model.fields,field_description:rj_purchase_approval.field_purchase_approval_review__decision_date
+#: model_terms:ir.ui.view,arch_db:rj_purchase_approval.purchase_approval_review_view_search
+msgid "Decision Date"
+msgstr "Date de décision"
+
+#. module: rj_purchase_approval
+#: model:ir.model.fields,field_description:rj_purchase_approval.field_purchase_approval_review__delay_hours
+msgid "Delay (hours)"
+msgstr "Délai (heures)"
+
+#. module: rj_purchase_approval
+#: model_terms:ir.ui.view,arch_db:rj_purchase_approval.res_config_settings_view_form_purchase_approval
+msgid "Departments, product categories, vendors, analytic accounts, parallel steps, minimum number of approvals"
+msgstr "Départements, catégories de produits, fournisseurs, comptes analytiques, étapes parallèles, nombre minimum d'approbations"
+
+#. module: rj_purchase_approval
+#: model:ir.model.fields,field_description:rj_purchase_approval.field_account_move__display_name
+#: model:ir.model.fields,field_description:rj_purchase_approval.field_product_category__display_name
+#: model:ir.model.fields,field_description:rj_purchase_approval.field_purchase_approval_decision_wizard__display_name
+#: model:ir.model.fields,field_description:rj_purchase_approval.field_purchase_approval_limit__display_name
+#: model:ir.model.fields,field_description:rj_purchase_approval.field_purchase_approval_refusal_reason__display_name
+#: model:ir.model.fields,field_description:rj_purchase_approval.field_purchase_approval_review__display_name
+#: model:ir.model.fields,field_description:rj_purchase_approval.field_purchase_approval_rule__display_name
+#: model:ir.model.fields,field_description:rj_purchase_approval.field_purchase_approval_rule_step__display_name
+#: model:ir.model.fields,field_description:rj_purchase_approval.field_purchase_order__display_name
+#: model:ir.model.fields,field_description:rj_purchase_approval.field_purchase_order_line__display_name
+#: model:ir.model.fields,field_description:rj_purchase_approval.field_res_company__display_name
+#: model:ir.model.fields,field_description:rj_purchase_approval.field_res_config_settings__display_name
+msgid "Display Name"
+msgstr "Nom affiché"
+
+#. module: rj_purchase_approval
+#: model:ir.model.fields,field_description:rj_purchase_approval.field_purchase_approval_limit__document_type
+msgid "Document Type"
+msgstr "Type de document"
+
+#. module: rj_purchase_approval
+#: model_terms:ir.ui.view,arch_db:rj_purchase_approval.approval_order_summary
+msgid "Done"
+msgstr "Fait"
+
+#. module: rj_purchase_approval
+#: model:ir.model.fields.selection,name:rj_purchase_approval.selection__purchase_approval_review__channel__email
+msgid "Email link"
+msgstr "Lien e-mail"
+
+#. module: rj_purchase_approval
+#: model:ir.model.fields,field_description:rj_purchase_approval.field_purchase_approval_limit__employee_id
+msgid "Employee"
+msgstr "Employé"
+
+#. module: rj_purchase_approval
+#. odoo-python
+#: code:addons/rj_purchase_approval/models/purchase_approval_rule_step.py:0
+msgid "Every external approver needs an email address."
+msgstr "Chaque approbateur externe doit avoir une adresse e-mail."
+
+#. module: rj_purchase_approval
+#: model:ir.model.fields,field_description:rj_purchase_approval.field_purchase_approval_rule__domain
+msgid "Expert Condition"
+msgstr "Condition experte"
+
+#. module: rj_purchase_approval
+#. odoo-python
+#: code:addons/rj_purchase_approval/models/purchase_approval_review.py:0
+msgid "Explain the refusal in a comment."
+msgstr "Expliquez le refus dans un commentaire."
+
+#. module: rj_purchase_approval
+#. odoo-python
+#: code:addons/rj_purchase_approval/models/purchase_approval_review.py:0
+msgid "Explain what must be corrected in a comment."
+msgstr "Expliquez dans un commentaire ce qui doit être corrigé."
+
+#. module: rj_purchase_approval
+#: model:ir.model.fields,field_description:rj_purchase_approval.field_purchase_approval_rule_step__partner_ids
+msgid "External Approvers"
+msgstr "Approbateurs externes"
+
+#. module: rj_purchase_approval
+#: model:ir.model.fields.selection,name:rj_purchase_approval.selection__purchase_approval_rule_step__approver_type__external
+msgid "External approvers (by email)"
+msgstr "Approbateurs externes (par e-mail)"
+
+#. module: rj_purchase_approval
+#: model:ir.model.fields.selection,name:rj_purchase_approval.selection__purchase_approval_rule_step__approver_type__signing_limit
+msgid "First manager whose signing limit covers the amount"
+msgstr "Premier responsable dont la limite de signature couvre le montant"
+
+#. module: rj_purchase_approval
+#: model_terms:ir.actions.act_window,help:rj_purchase_approval.action_purchase_approval_limit
+msgid ""
+"For an employee or a job position: up to which amount a buyer orders without approval,\n"
+"               and up to which amount a manager approves. A limit set on the employee replaces\n"
+"               the limit of their job position."
+msgstr ""
+"Pour un employé ou un poste : jusqu'à quel montant un acheteur commande sans approbation,\n"
+"               et jusqu'à quel montant un responsable approuve. Une limite définie sur l'employé remplace\n"
+"               celle de son poste."
+
+#. module: rj_purchase_approval
+#. odoo-python
+#: code:addons/rj_purchase_approval/models/purchase_approval_rule.py:0
+msgid "For every order, %s."
+msgstr "Pour toute commande, %s."
+
+#. module: rj_purchase_approval
+#: model:ir.model.fields,help:rj_purchase_approval.field_purchase_approval_rule__domain
+msgid "Free condition on the order, for special cases."
+msgstr "Condition libre sur la commande, pour les cas particuliers."
+
+#. module: rj_purchase_approval
+#: model:ir.model.fields,field_description:rj_purchase_approval.field_purchase_approval_rule__amount_min
+msgid "From Amount"
+msgstr "À partir de"
+
+#. module: rj_purchase_approval
+#: model:ir.model.fields.selection,name:rj_purchase_approval.selection__purchase_approval_rule__purchase_type__goods
+msgid "Goods"
+msgstr "Biens"
+
+#. module: rj_purchase_approval
+#: model:ir.model.fields,help:rj_purchase_approval.field_purchase_approval_rule__purchase_type
+msgid "Goods and services follow the product type; investments follow the product category option."
+msgstr "Biens et services suivent le type de produit ; les investissements suivent l'option de la catégorie de produits."
+
+#. module: rj_purchase_approval
+#: model:ir.model.fields,field_description:rj_purchase_approval.field_purchase_approval_rule_step__group_id
+msgid "Group"
+msgstr "Groupe"
+
+#. module: rj_purchase_approval
+#: model:ir.model.fields,help:rj_purchase_approval.field_purchase_approval_limit__approval_limit
+msgid "Highest amount this person can approve. 0 = none."
+msgstr "Montant maximum que cette personne peut approuver. 0 = aucun."
+
+#. module: rj_purchase_approval
+#: model_terms:ir.ui.view,arch_db:rj_purchase_approval.purchase_order_form_inherit_approval
+msgid "History"
+msgstr "Historique"
+
+#. module: rj_purchase_approval
+#: model:ir.model.fields,field_description:rj_purchase_approval.field_account_move__id
+#: model:ir.model.fields,field_description:rj_purchase_approval.field_product_category__id
+#: model:ir.model.fields,field_description:rj_purchase_approval.field_purchase_approval_decision_wizard__id
+#: model:ir.model.fields,field_description:rj_purchase_approval.field_purchase_approval_limit__id
+#: model:ir.model.fields,field_description:rj_purchase_approval.field_purchase_approval_refusal_reason__id
+#: model:ir.model.fields,field_description:rj_purchase_approval.field_purchase_approval_review__id
+#: model:ir.model.fields,field_description:rj_purchase_approval.field_purchase_approval_rule__id
+#: model:ir.model.fields,field_description:rj_purchase_approval.field_purchase_approval_rule_step__id
+#: model:ir.model.fields,field_description:rj_purchase_approval.field_purchase_order__id
+#: model:ir.model.fields,field_description:rj_purchase_approval.field_purchase_order_line__id
+#: model:ir.model.fields,field_description:rj_purchase_approval.field_res_company__id
+#: model:ir.model.fields,field_description:rj_purchase_approval.field_res_config_settings__id
+msgid "ID"
+msgstr "ID"
+
+#. module: rj_purchase_approval
+#: model:ir.model.fields,field_description:rj_purchase_approval.field_purchase_approval_review__ip_address
+msgid "IP Address"
+msgstr "Adresse IP"
+
+#. module: rj_purchase_approval
+#. odoo-python
+#: code:addons/rj_purchase_approval/models/purchase_approval_rule.py:0
+msgid "If %(conditions)s, %(outcome)s."
+msgstr "Si %(conditions)s, %(outcome)s."
+
+#. module: rj_purchase_approval
+#: model_terms:ir.ui.view,arch_db:rj_purchase_approval.approval_order_summary
+msgid "In progress"
+msgstr "En cours"
+
+#. module: rj_purchase_approval
+#: model:purchase.approval.refusal.reason,name:rj_purchase_approval.refusal_reason_budget
+msgid "Insufficient budget"
+msgstr "Budget insuffisant"
+
+#. module: rj_purchase_approval
+#: model:ir.model.fields,field_description:rj_purchase_approval.field_product_category__purchase_approval_investment
+#: model:ir.model.fields.selection,name:rj_purchase_approval.selection__purchase_approval_rule__purchase_type__investment
+msgid "Investment"
+msgstr "Investissement"
+
+#. module: rj_purchase_approval
+#: model:ir.model.fields,field_description:rj_purchase_approval.field_purchase_approval_limit__job_id
+#: model_terms:ir.ui.view,arch_db:rj_purchase_approval.purchase_approval_limit_view_search
+msgid "Job Position"
+msgstr "Poste"
+
+#. module: rj_purchase_approval
+#: model:ir.model,name:rj_purchase_approval.model_account_move
+msgid "Journal Entry"
+msgstr "Pièce comptable"
+
+#. module: rj_purchase_approval
+#: model:ir.model.fields,field_description:rj_purchase_approval.field_purchase_approval_review__kind
+msgid "Kind"
+msgstr "Nature"
+
+#. module: rj_purchase_approval
+#: model:ir.model.fields,help:rj_purchase_approval.field_purchase_approval_rule_step__name
+msgid "Label shown to users, for example Finance Director."
+msgstr "Libellé affiché aux utilisateurs, par exemple Directeur financier."
+
+#. module: rj_purchase_approval
+#: model:ir.model.fields,field_description:rj_purchase_approval.field_purchase_order__approved_amount
+msgid "Last Approved Amount"
+msgstr "Dernier montant approuvé"
+
+#. module: rj_purchase_approval
+#: model:ir.model.fields,field_description:rj_purchase_approval.field_purchase_approval_decision_wizard__write_uid
+#: model:ir.model.fields,field_description:rj_purchase_approval.field_purchase_approval_limit__write_uid
+#: model:ir.model.fields,field_description:rj_purchase_approval.field_purchase_approval_refusal_reason__write_uid
+#: model:ir.model.fields,field_description:rj_purchase_approval.field_purchase_approval_review__write_uid
+#: model:ir.model.fields,field_description:rj_purchase_approval.field_purchase_approval_rule__write_uid
+#: model:ir.model.fields,field_description:rj_purchase_approval.field_purchase_approval_rule_step__write_uid
+msgid "Last Updated by"
+msgstr "Dernière modification par"
+
+#. module: rj_purchase_approval
+#: model:ir.model.fields,field_description:rj_purchase_approval.field_purchase_approval_decision_wizard__write_date
+#: model:ir.model.fields,field_description:rj_purchase_approval.field_purchase_approval_limit__write_date
+#: model:ir.model.fields,field_description:rj_purchase_approval.field_purchase_approval_refusal_reason__write_date
+#: model:ir.model.fields,field_description:rj_purchase_approval.field_purchase_approval_review__write_date
+#: model:ir.model.fields,field_description:rj_purchase_approval.field_purchase_approval_rule__write_date
+#: model:ir.model.fields,field_description:rj_purchase_approval.field_purchase_approval_rule_step__write_date
+msgid "Last Updated on"
+msgstr "Dernière modification le"
+
+#. module: rj_purchase_approval
+#: model_terms:ir.ui.view,arch_db:rj_purchase_approval.approval_order_summary
+msgid "Main lines"
+msgstr "Lignes principales"
+
+#. module: rj_purchase_approval
+#: model:ir.model.fields.selection,name:rj_purchase_approval.selection__purchase_approval_rule_step__approver_type__department_manager
+msgid "Manager of the buyer's department"
+msgstr "Responsable du département de l'acheteur"
+
+#. module: rj_purchase_approval
+#: model:ir.model.fields.selection,name:rj_purchase_approval.selection__purchase_approval_rule_step__approver_type__group
+msgid "Members of a group"
+msgstr "Membres d'un groupe"
+
+#. module: rj_purchase_approval
+#: model:ir.model.fields,field_description:rj_purchase_approval.field_purchase_approval_refusal_reason__name
+#: model:ir.model.fields,field_description:rj_purchase_approval.field_purchase_approval_rule__name
+msgid "Name"
+msgstr "Nom"
+
+#. module: rj_purchase_approval
+#: model:ir.model.fields,field_description:rj_purchase_approval.field_res_company__po_approval_migrated
+msgid "Native Double Validation Replaced"
+msgstr "Double validation native remplacée"
+
+#. module: rj_purchase_approval
+#: model:purchase.approval.refusal.reason,name:rj_purchase_approval.refusal_reason_need
+msgid "Need not justified"
+msgstr "Besoin non justifié"
+
+#. module: rj_purchase_approval
+#: model:ir.model.fields,field_description:rj_purchase_approval.field_purchase_approval_rule__new_vendor
+msgid "New Vendors Only"
+msgstr "Nouveaux fournisseurs uniquement"
+
+#. module: rj_purchase_approval
+#. odoo-python
+#: code:addons/rj_purchase_approval/models/purchase_order.py:0
+msgid "New line"
+msgstr "Nouvelle ligne"
+
+#. module: rj_purchase_approval
+#: model_terms:ir.ui.view,arch_db:rj_purchase_approval.approval_order_summary
+msgid "Next"
+msgstr "À venir"
+
+#. module: rj_purchase_approval
+#: model:ir.model.fields.selection,name:rj_purchase_approval.selection__purchase_order__approval_state__not_required
+msgid "No Approval Needed"
+msgstr "Sans approbation"
+
+#. module: rj_purchase_approval
+#. odoo-python
+#: code:addons/rj_purchase_approval/models/purchase_order.py:0
+msgid "Nobody can approve the step \"%(step)s\" of the rule \"%(rule)s\" for %(order)s. The author, the buyer and the person who submits an order cannot approve it. Check the rule, the managers of the buyer or the signing limits."
+msgstr "Personne ne peut approuver l'étape « %(step)s » de la règle « %(rule)s » pour %(order)s. L'auteur, l'acheteur et la personne qui soumet une commande ne peuvent pas l'approuver. Vérifiez la règle, les responsables de l'acheteur ou les limites de signature."
+
+#. module: rj_purchase_approval
+#. odoo-python
+#: code:addons/rj_purchase_approval/models/purchase_order.py:0
+msgid "None of the selected orders is waiting for your approval."
+msgstr "Aucune des commandes sélectionnées n'attend votre approbation."
+
+#. module: rj_purchase_approval
+#: model:ir.model.fields.selection,name:rj_purchase_approval.selection__purchase_approval_review__state__cancelled
+msgid "Not Needed"
+msgstr "Plus nécessaire"
+
+#. module: rj_purchase_approval
+#: model:ir.model.fields.selection,name:rj_purchase_approval.selection__purchase_order__approval_state__none
+msgid "Not Submitted"
+msgstr "Non soumise"
+
+#. module: rj_purchase_approval
+#: model_terms:ir.ui.view,arch_db:rj_purchase_approval.approval_order_summary
+msgid "Not needed"
+msgstr "Plus nécessaire"
+
+#. module: rj_purchase_approval
+#: model_terms:ir.actions.act_window,help:rj_purchase_approval.action_purchase_order_to_approve
+msgid "Nothing to approve"
+msgstr "Rien à approuver"
+
+#. module: rj_purchase_approval
+#. odoo-python
+#: code:addons/rj_purchase_approval/models/purchase_order.py:0
+msgid "Now"
+msgstr "Maintenant"
+
+#. module: rj_purchase_approval
+#: model:ir.model.fields,help:rj_purchase_approval.field_purchase_approval_rule_step__min_approvals
+msgid "Number of approvals needed to complete the step. 0 = all approvers."
+msgstr "Nombre d'approbations nécessaires pour terminer l'étape. 0 = tous les approbateurs."
+
+#. module: rj_purchase_approval
+#: model:ir.model.fields.selection,name:rj_purchase_approval.selection__purchase_approval_review__channel__odoo
+msgid "Odoo"
+msgstr "Odoo"
+
+#. module: rj_purchase_approval
+#: model_terms:ir.ui.view,arch_db:rj_purchase_approval.purchase_approval_decision_wizard_view_form
+msgid "Optional comment for the buyer"
+msgstr "Commentaire facultatif pour l'acheteur"
+
+#. module: rj_purchase_approval
+#: model:ir.model.fields,field_description:rj_purchase_approval.field_purchase_approval_decision_wizard__order_id
+#: model:ir.model.fields,field_description:rj_purchase_approval.field_purchase_approval_review__order_id
+#: model:ir.model.fields.selection,name:rj_purchase_approval.selection__purchase_approval_review__kind__order
+msgid "Order"
+msgstr "Commande"
+
+#. module: rj_purchase_approval
+#: model:ir.model.fields,help:rj_purchase_approval.field_res_company__po_approval_exemption_amount
+#: model:ir.model.fields,help:rj_purchase_approval.field_res_config_settings__po_approval_exemption_amount
+msgid "Orders below this amount are approved automatically. 0 disables the threshold."
+msgstr "Les commandes sous ce montant sont approuvées automatiquement. 0 désactive le seuil."
+
+#. module: rj_purchase_approval
+#: model:ir.model.fields,help:rj_purchase_approval.field_purchase_approval_limit__purchase_limit
+msgid "Orders of this buyer up to this amount need no approval. 0 = none."
+msgstr "Les commandes de cet acheteur jusqu'à ce montant ne demandent aucune approbation. 0 = aucune."
+
+#. module: rj_purchase_approval
+#: model_terms:ir.actions.act_window,help:rj_purchase_approval.action_purchase_order_to_approve
+msgid "Orders waiting for your approval appear here."
+msgstr "Les commandes qui attendent votre approbation apparaissent ici."
+
+#. module: rj_purchase_approval
+#: model:purchase.approval.refusal.reason,name:rj_purchase_approval.refusal_reason_other
+msgid "Other"
+msgstr "Autre"
+
+#. module: rj_purchase_approval
+#: model_terms:ir.ui.view,arch_db:rj_purchase_approval.purchase_approval_rule_view_form
+msgid "Other criteria"
+msgstr "Autres critères"
+
+#. module: rj_purchase_approval
+#: model:purchase.approval.refusal.reason,name:rj_purchase_approval.refusal_reason_price
+msgid "Price too high"
+msgstr "Prix trop élevé"
+
+#. module: rj_purchase_approval
+#: model:ir.model.fields,field_description:rj_purchase_approval.field_purchase_approval_rule__sequence
+msgid "Priority"
+msgstr "Priorité"
+
+#. module: rj_purchase_approval
+#: model:ir.model.fields,field_description:rj_purchase_approval.field_purchase_approval_rule__product_category_ids
+msgid "Product Categories"
+msgstr "Catégories de produits"
+
+#. module: rj_purchase_approval
+#: model:ir.model,name:rj_purchase_approval.model_product_category
+msgid "Product Category"
+msgstr "Catégorie de produits"
+
+#. module: rj_purchase_approval
+#: model:mail.activity.type,name:rj_purchase_approval.mail_activity_type_purchase_approval
+msgid "Purchase Approval"
+msgstr "Approbation d'achat"
+
+#. module: rj_purchase_approval
+#: model:ir.model,name:rj_purchase_approval.model_purchase_approval_decision_wizard
+msgid "Purchase Approval Decision"
+msgstr "Décision d'approbation d'achat"
+
+#. module: rj_purchase_approval
+#: model:ir.model,name:rj_purchase_approval.model_purchase_approval_refusal_reason
+msgid "Purchase Approval Refusal Reason"
+msgstr "Motif de refus d'approbation d'achat"
+
+#. module: rj_purchase_approval
+#: model:ir.model,name:rj_purchase_approval.model_purchase_approval_review
+msgid "Purchase Approval Request"
+msgstr "Demande d'approbation d'achat"
+
+#. module: rj_purchase_approval
+#: model:ir.model,name:rj_purchase_approval.model_purchase_approval_rule
+msgid "Purchase Approval Rule"
+msgstr "Règle d'approbation d'achat"
+
+#. module: rj_purchase_approval
+#: model:ir.model.fields,field_description:rj_purchase_approval.field_purchase_order__approval_active
+#: model:ir.model.fields,field_description:rj_purchase_approval.field_res_company__po_approval_enabled
+#: model:ir.model.fields,field_description:rj_purchase_approval.field_res_config_settings__po_approval_enabled
+msgid "Purchase Approval Rules"
+msgstr "Règles d'approbation des achats"
+
+#. module: rj_purchase_approval
+#: model:ir.model,name:rj_purchase_approval.model_purchase_approval_rule_step
+msgid "Purchase Approval Step"
+msgstr "Étape d'approbation d'achat"
+
+#. module: rj_purchase_approval
+#: model:ir.model,name:rj_purchase_approval.model_purchase_order
+#: model:ir.model.fields.selection,name:rj_purchase_approval.selection__purchase_approval_limit__document_type__purchase_order
+msgid "Purchase Order"
+msgstr "Commande d'achat"
+
+#. module: rj_purchase_approval
+#: model:ir.model,name:rj_purchase_approval.model_purchase_order_line
+msgid "Purchase Order Line"
+msgstr "Ligne de commande d'achat"
+
+#. module: rj_purchase_approval
+#: model:ir.model,name:rj_purchase_approval.model_purchase_approval_limit
+msgid "Purchase Signing Limit"
+msgstr "Limite de signature des achats"
+
+#. module: rj_purchase_approval
+#: model:ir.model.fields,field_description:rj_purchase_approval.field_purchase_approval_rule__purchase_type
+msgid "Purchase Type"
+msgstr "Type d'achat"
+
+#. module: rj_purchase_approval
+#: model:ir.model.fields,field_description:rj_purchase_approval.field_purchase_approval_limit__purchase_limit
+msgid "Purchase Without Approval Up To"
+msgstr "Achat sans approbation jusqu'à"
+
+#. module: rj_purchase_approval
+#. odoo-python
+#: code:addons/rj_purchase_approval/hooks.py:0
+msgid "Purchase administrator"
+msgstr "Administrateur Achats"
+
+#. module: rj_purchase_approval
+#. odoo-python
+#: code:addons/rj_purchase_approval/hooks.py:0
+msgid "Purchase administrator approval (from the native setting)"
+msgstr "Approbation par un administrateur Achats (reprise du réglage natif)"
+
+#. module: rj_purchase_approval
+#: model_terms:ir.ui.view,arch_db:rj_purchase_approval.approval_page
+msgid "Purchase approval"
+msgstr "Approbation d'achat"
+
+#. module: rj_purchase_approval
+#: model:mail.template,name:rj_purchase_approval.mail_template_purchase_approval_request
+msgid "Purchase: approval request"
+msgstr "Achats : demande d'approbation"
+
+#. module: rj_purchase_approval
+#: model:ir.model.fields,help:rj_purchase_approval.field_product_category__purchase_approval_investment
+msgid "Purchases of this category are investments for the approval rules."
+msgstr "Les achats de cette catégorie sont des investissements pour les règles d'approbation."
+
+#. module: rj_purchase_approval
+#: model:ir.model.fields,field_description:rj_purchase_approval.field_purchase_approval_decision_wizard__refusal_reason_id
+msgid "Reason"
+msgstr "Motif"
+
+#. module: rj_purchase_approval
+#: model_terms:ir.ui.view,arch_db:rj_purchase_approval.approval_page
+msgid "Reason (for a refusal)"
+msgstr "Motif (en cas de refus)"
+
+#. module: rj_purchase_approval
+#. odoo-python
+#: code:addons/rj_purchase_approval/models/purchase_approval_review.py:0
+msgid "Reason:"
+msgstr "Motif :"
+
+#. module: rj_purchase_approval
+#: model:ir.model.fields,field_description:rj_purchase_approval.field_purchase_approval_review__refusal_reason_id
+#: model_terms:ir.ui.view,arch_db:rj_purchase_approval.purchase_approval_review_view_search
+msgid "Refusal Reason"
+msgstr "Motif de refus"
+
+#. module: rj_purchase_approval
+#: model:ir.actions.act_window,name:rj_purchase_approval.action_purchase_approval_refusal_reason
+#: model:ir.ui.menu,name:rj_purchase_approval.menu_purchase_approval_refusal_reason
+msgid "Refusal Reasons"
+msgstr "Motifs de refus"
+
+#. module: rj_purchase_approval
+#: model:ir.model.fields.selection,name:rj_purchase_approval.selection__purchase_approval_decision_wizard__decision__refuse
+#: model_terms:ir.ui.view,arch_db:rj_purchase_approval.purchase_order_form_inherit_approval
+msgid "Refuse"
+msgstr "Refuser"
+
+#. module: rj_purchase_approval
+#: model_terms:ir.ui.view,arch_db:rj_purchase_approval.approval_page
+msgid "Refuse the order"
+msgstr "Refuser la commande"
+
+#. module: rj_purchase_approval
+#: model:ir.model.fields.selection,name:rj_purchase_approval.selection__purchase_approval_review__state__refused
+#: model:ir.model.fields.selection,name:rj_purchase_approval.selection__purchase_order__approval_state__refused
+#: model_terms:ir.ui.view,arch_db:rj_purchase_approval.view_purchase_order_filter_inherit_approval
+msgid "Refused"
+msgstr "Refusée"
+
+#. module: rj_purchase_approval
+#. odoo-python
+#: code:addons/rj_purchase_approval/models/purchase_approval_review.py:0
+msgid "Refused by %(approver)s (%(step)s, %(channel)s)"
+msgstr "Refusé par %(approver)s (%(step)s, %(channel)s)"
+
+#. module: rj_purchase_approval
+#: model:ir.model.fields,help:rj_purchase_approval.field_purchase_order__approval_active
+#: model:ir.model.fields,help:rj_purchase_approval.field_res_company__po_approval_enabled
+#: model:ir.model.fields,help:rj_purchase_approval.field_res_config_settings__po_approval_enabled
+msgid "Replace the native double validation with approval rules."
+msgstr "Remplacer la double validation native par des règles d'approbation."
+
+#. module: rj_purchase_approval
+#: model:ir.model.fields,field_description:rj_purchase_approval.field_purchase_approval_review__request_date
+msgid "Request Date"
+msgstr "Date de la demande"
+
+#. module: rj_purchase_approval
+#: model:ir.model.fields,field_description:rj_purchase_approval.field_purchase_approval_review__required_approvals
+msgid "Required Approvals"
+msgstr "Approbations requises"
+
+#. module: rj_purchase_approval
+#: model:ir.model.fields,field_description:rj_purchase_approval.field_purchase_approval_review__rule_id
+#: model:ir.model.fields,field_description:rj_purchase_approval.field_purchase_approval_rule_step__rule_id
+#: model_terms:ir.ui.view,arch_db:rj_purchase_approval.approval_order_summary
+msgid "Rule"
+msgstr "Règle"
+
+#. module: rj_purchase_approval
+#: model:ir.model.fields,field_description:rj_purchase_approval.field_purchase_approval_review__step_id
+msgid "Rule Step"
+msgstr "Étape de la règle"
+
+#. module: rj_purchase_approval
+#: model:ir.model.fields,help:rj_purchase_approval.field_purchase_approval_rule_step__parallel
+msgid "Run this step at the same time as the previous one."
+msgstr "Exécuter cette étape en même temps que la précédente."
+
+#. module: rj_purchase_approval
+#: model:ir.model.fields.selection,name:rj_purchase_approval.selection__purchase_approval_decision_wizard__decision__correction
+#: model_terms:ir.ui.view,arch_db:rj_purchase_approval.purchase_order_form_inherit_approval
+msgid "Send Back for Correction"
+msgstr "Renvoyer en correction"
+
+#. module: rj_purchase_approval
+#: model:ir.model.fields,help:rj_purchase_approval.field_res_company__po_approval_email
+#: model:ir.model.fields,help:rj_purchase_approval.field_res_config_settings__po_approval_email
+msgid "Send each approver an email with Approve and Refuse buttons."
+msgstr "Envoyer à chaque approbateur un e-mail avec les boutons Approuver et Refuser."
+
+#. module: rj_purchase_approval
+#: model_terms:ir.ui.view,arch_db:rj_purchase_approval.approval_page
+msgid "Send it back to the buyer for correction"
+msgstr "La renvoyer à l'acheteur pour correction"
+
+#. module: rj_purchase_approval
+#: model_terms:ir.ui.view,arch_db:rj_purchase_approval.approval_page
+msgid "Send my decision"
+msgstr "Envoyer ma décision"
+
+#. module: rj_purchase_approval
+#: model:ir.model.fields.selection,name:rj_purchase_approval.selection__purchase_approval_review__state__correction
+msgid "Sent Back for Correction"
+msgstr "Renvoyée en correction"
+
+#. module: rj_purchase_approval
+#. odoo-python
+#: code:addons/rj_purchase_approval/models/purchase_approval_review.py:0
+msgid "Sent back for correction by %(approver)s (%(step)s, %(channel)s)"
+msgstr "Renvoyé en correction par %(approver)s (%(step)s, %(channel)s)"
+
+#. module: rj_purchase_approval
+#: model:mail.template,description:rj_purchase_approval.mail_template_purchase_approval_request
+msgid "Sent to each approver when their approval step starts"
+msgstr "Envoyé à chaque approbateur quand son étape commence"
+
+#. module: rj_purchase_approval
+#: model:ir.model.fields,field_description:rj_purchase_approval.field_purchase_approval_refusal_reason__sequence
+#: model:ir.model.fields,field_description:rj_purchase_approval.field_purchase_approval_rule_step__sequence
+msgid "Sequence"
+msgstr "Séquence"
+
+#. module: rj_purchase_approval
+#: model:ir.model.fields.selection,name:rj_purchase_approval.selection__purchase_approval_rule__purchase_type__services
+msgid "Services"
+msgstr "Services"
+
+#. module: rj_purchase_approval
+#: model_terms:ir.actions.act_window,help:rj_purchase_approval.action_purchase_approval_limit
+msgid "Set signing limits"
+msgstr "Définissez les limites de signature"
+
+#. module: rj_purchase_approval
+#: model:ir.model.fields,help:rj_purchase_approval.field_res_config_settings__group_purchase_approval_advanced
+msgid "Show the advanced criteria and options of approval rules."
+msgstr "Afficher les critères et options avancés des règles d'approbation."
+
+#. module: rj_purchase_approval
+#: model:ir.actions.act_window,name:rj_purchase_approval.action_purchase_approval_limit
+#: model:ir.ui.menu,name:rj_purchase_approval.menu_purchase_approval_limit
+#: model_terms:ir.ui.view,arch_db:rj_purchase_approval.res_config_settings_view_form_purchase_approval
+msgid "Signing Limits"
+msgstr "Limites de signature"
+
+#. module: rj_purchase_approval
+#: model:ir.model.fields,field_description:rj_purchase_approval.field_purchase_approval_rule_step__skip_if_approved
+msgid "Skip If Already Approved"
+msgstr "Ignorer si déjà approuvé"
+
+#. module: rj_purchase_approval
+#: model:ir.model.fields.selection,name:rj_purchase_approval.selection__purchase_approval_rule_step__approver_type__user
+msgid "Specific users"
+msgstr "Utilisateurs nommés"
+
+#. module: rj_purchase_approval
+#: model:ir.model.fields,field_description:rj_purchase_approval.field_purchase_approval_review__stage
+msgid "Stage"
+msgstr "Palier"
+
+#. module: rj_purchase_approval
+#: model:ir.model.fields,field_description:rj_purchase_approval.field_purchase_approval_review__state
+msgid "State"
+msgstr "État"
+
+#. module: rj_purchase_approval
+#: model_terms:ir.ui.view,arch_db:rj_purchase_approval.purchase_approval_review_view_search
+msgid "Status"
+msgstr "État"
+
+#. module: rj_purchase_approval
+#: model:ir.model.fields,field_description:rj_purchase_approval.field_purchase_approval_review__step_name
+#: model:ir.model.fields,field_description:rj_purchase_approval.field_purchase_approval_rule_step__name
+msgid "Step"
+msgstr "Étape"
+
+#. module: rj_purchase_approval
+#: model:ir.model.fields,field_description:rj_purchase_approval.field_purchase_approval_review__step_index
+msgid "Step Index"
+msgstr "Numéro d'étape"
+
+#. module: rj_purchase_approval
+#: model:ir.model.fields,help:rj_purchase_approval.field_purchase_approval_review__stage
+msgid "Steps of the same stage run at the same time."
+msgstr "Les étapes d'un même palier s'exécutent en même temps."
+
+#. module: rj_purchase_approval
+#: model_terms:ir.ui.view,arch_db:rj_purchase_approval.purchase_approval_rule_view_form
+msgid ""
+"Steps run one after the other. A rule without steps approves the order automatically.\n"
+"                        The author and the buyer of an order never approve it."
+msgstr ""
+"Les étapes s'exécutent l'une après l'autre. Une règle sans étape approuve la commande automatiquement.\n"
+"                        L'auteur et l'acheteur d'une commande ne l'approuvent jamais."
+
+#. module: rj_purchase_approval
+#: model_terms:ir.ui.view,arch_db:rj_purchase_approval.purchase_order_form_inherit_approval
+msgid "Submit the Change Again"
+msgstr "Soumettre de nouveau la modification"
+
+#. module: rj_purchase_approval
+#: model:ir.model.fields,field_description:rj_purchase_approval.field_purchase_order__approval_requester_id
+msgid "Submitted By"
+msgstr "Soumise par"
+
+#. module: rj_purchase_approval
+#: model:ir.model.fields,field_description:rj_purchase_approval.field_purchase_approval_rule__summary
+msgid "Summary"
+msgstr "Résumé"
+
+#. module: rj_purchase_approval
+#: model_terms:ir.ui.view,arch_db:rj_purchase_approval.approval_page
+msgid "Thank you, the order is sent back to the buyer for correction."
+msgstr "Merci, la commande est renvoyée à l'acheteur pour correction."
+
+#. module: rj_purchase_approval
+#: model_terms:ir.ui.view,arch_db:rj_purchase_approval.approval_page
+msgid "Thank you, your approval is recorded."
+msgstr "Merci, votre approbation est enregistrée."
+
+#. module: rj_purchase_approval
+#: model_terms:ir.ui.view,arch_db:rj_purchase_approval.approval_page
+msgid "Thank you, your refusal is recorded. The buyer is informed."
+msgstr "Merci, votre refus est enregistré. L'acheteur est prévenu."
+
+#. module: rj_purchase_approval
+#: model_terms:ir.ui.view,arch_db:rj_purchase_approval.approval_page
+msgid "The approval could not be recorded:"
+msgstr "L'approbation n'a pas pu être enregistrée :"
+
+#. module: rj_purchase_approval
+#. odoo-python
+#: code:addons/rj_purchase_approval/models/purchase_order.py:0
+msgid "The approval fields (%s) are managed by the approval process."
+msgstr "Les champs d'approbation (%s) sont gérés par le processus d'approbation."
+
+#. module: rj_purchase_approval
+#: model:ir.model.fields,help:rj_purchase_approval.field_purchase_approval_refusal_reason__comment_required
+msgid "The approver must explain the refusal in a comment."
+msgstr "L'approbateur doit expliquer le refus dans un commentaire."
+
+#. module: rj_purchase_approval
+#. odoo-python
+#: code:addons/rj_purchase_approval/models/purchase_order.py:0
+msgid "The change must be corrected, then submitted again."
+msgstr "La modification doit être corrigée, puis soumise de nouveau."
+
+#. module: rj_purchase_approval
+#. odoo-python
+#: code:addons/rj_purchase_approval/models/purchase_order.py:0
+msgid "The change of %s must be approved first."
+msgstr "La modification de %s doit d'abord être approuvée."
+
+#. module: rj_purchase_approval
+#. odoo-python
+#: code:addons/rj_purchase_approval/models/purchase_order.py:0
+msgid "The change of the order is approved."
+msgstr "La modification de la commande est approuvée."
+
+#. module: rj_purchase_approval
+#: model:ir.model.fields,help:rj_purchase_approval.field_purchase_approval_rule__department_ids
+msgid "The department of the buyer's employee is one of these."
+msgstr "Le département de l'acheteur fait partie de ceux-ci."
+
+#. module: rj_purchase_approval
+#. odoo-python
+#: code:addons/rj_purchase_approval/models/purchase_approval_rule.py:0
+msgid "The expert condition of rule %(rule)s is invalid: %(error)s"
+msgstr "La condition experte de la règle %(rule)s est invalide : %(error)s"
+
+#. module: rj_purchase_approval
+#: model:ir.model.fields,help:rj_purchase_approval.field_purchase_order_line__approved
+msgid "The line was part of the last approval."
+msgstr "La ligne faisait partie de la dernière approbation."
+
+#. module: rj_purchase_approval
+#. odoo-python
+#: code:addons/rj_purchase_approval/models/purchase_approval_rule.py:0
+msgid "The maximum amount must be greater than the minimum amount."
+msgstr "Le montant maximum doit être supérieur au montant minimum."
+
+#. module: rj_purchase_approval
+#: model:ir.model.fields,help:rj_purchase_approval.field_res_company__po_approval_migrated
+msgid "The native double validation was switched off when the approval rules were installed. It is switched on again if the module is uninstalled."
+msgstr "La double validation native a été désactivée à l'installation des règles d'approbation. Elle est réactivée si le module est désinstallé."
+
+#. module: rj_purchase_approval
+#. odoo-python
+#: code:addons/rj_purchase_approval/models/purchase_approval_rule_step.py:0
+msgid "The number of approvals cannot be negative."
+msgstr "Le nombre d'approbations ne peut pas être négatif."
+
+#. module: rj_purchase_approval
+#: model:ir.model.fields,help:rj_purchase_approval.field_purchase_approval_rule__product_category_ids
+msgid "The order contains a product of one of these categories or their subcategories."
+msgstr "La commande contient un produit de l'une de ces catégories ou de leurs sous-catégories."
+
+#. module: rj_purchase_approval
+#. odoo-python
+#: code:addons/rj_purchase_approval/models/purchase_order.py:0
+msgid "The order is approved and confirmed."
+msgstr "La commande est approuvée et confirmée."
+
+#. module: rj_purchase_approval
+#. odoo-python
+#: code:addons/rj_purchase_approval/models/purchase_order.py:0
+msgid "The order is approved. It can now be confirmed."
+msgstr "La commande est approuvée. Elle peut maintenant être confirmée."
+
+#. module: rj_purchase_approval
+#. odoo-python
+#: code:addons/rj_purchase_approval/models/purchase_order.py:0
+msgid "The order is back within the approved amount: no approval needed."
+msgstr "La commande est revenue dans le montant approuvé : aucune approbation nécessaire."
+
+#. module: rj_purchase_approval
+#. odoo-python
+#: code:addons/rj_purchase_approval/models/purchase_order.py:0
+msgid "The order is refused: %s"
+msgstr "La commande est refusée : %s"
+
+#. module: rj_purchase_approval
+#. odoo-python
+#: code:addons/rj_purchase_approval/models/purchase_order.py:0
+msgid "The order must be corrected, then confirmed again."
+msgstr "La commande doit être corrigée, puis confirmée de nouveau."
+
+#. module: rj_purchase_approval
+#. odoo-python
+#: code:addons/rj_purchase_approval/models/purchase_order.py:0
+msgid "The order was modified during its approval: the approval circuit starts again."
+msgstr "La commande a été modifiée pendant son approbation : le circuit d'approbation recommence."
+
+#. module: rj_purchase_approval
+#: model:ir.model.fields,help:rj_purchase_approval.field_purchase_approval_rule__amount_max
+msgid "The rule applies below this amount (excluded). 0 = no maximum."
+msgstr "La règle s'applique en dessous de ce montant (exclu). 0 = pas de maximum."
+
+#. module: rj_purchase_approval
+#: model:ir.model.fields,help:rj_purchase_approval.field_purchase_approval_rule__amount_min
+msgid "The rule applies from this amount (included)."
+msgstr "La règle s'applique à partir de ce montant (inclus)."
+
+#. module: rj_purchase_approval
+#: model:ir.model.fields,help:rj_purchase_approval.field_purchase_approval_rule__new_vendor
+msgid "The vendor has no confirmed order yet."
+msgstr "Le fournisseur n'a encore aucune commande confirmée."
+
+#. module: rj_purchase_approval
+#: model:ir.model.fields,help:rj_purchase_approval.field_purchase_approval_rule__partner_ids
+msgid "The vendor of the order is one of these."
+msgstr "Le fournisseur de la commande fait partie de ceux-ci."
+
+#. module: rj_purchase_approval
+#. odoo-python
+#: code:addons/rj_purchase_approval/models/purchase_approval_review.py:0
+msgid "This approval request has already been processed."
+msgstr "Cette demande d'approbation a déjà été traitée."
+
+#. module: rj_purchase_approval
+#: model_terms:ir.ui.view,arch_db:rj_purchase_approval.approval_page
+msgid "This approval request has already been processed. No further action is needed."
+msgstr "Cette demande d'approbation a déjà été traitée. Aucune autre action n'est nécessaire."
+
+#. module: rj_purchase_approval
+#. odoo-python
+#: code:addons/rj_purchase_approval/models/purchase_approval_review.py:0
+msgid "This approval request is not addressed to you."
+msgstr "Cette demande d'approbation ne vous est pas adressée."
+
+#. module: rj_purchase_approval
+#. odoo-python
+#: code:addons/rj_purchase_approval/models/purchase_order.py:0
+msgid "This change must be approved. Receipts and bills are blocked until then."
+msgstr "Cette modification doit être approuvée. Les réceptions et les factures sont bloquées jusque-là."
+
+#. module: rj_purchase_approval
+#: model_terms:ir.ui.view,arch_db:rj_purchase_approval.approval_page
+msgid "This link has expired. Open the order in Odoo or ask the buyer for a new request."
+msgstr "Ce lien a expiré. Ouvrez la commande dans Odoo ou demandez une nouvelle demande à l'acheteur."
+
+#. module: rj_purchase_approval
+#: model_terms:ir.ui.view,arch_db:rj_purchase_approval.approval_page
+msgid "This link is not valid."
+msgstr "Ce lien n'est pas valide."
+
+#. module: rj_purchase_approval
+#. odoo-python
+#: code:addons/rj_purchase_approval/wizard/purchase_approval_decision_wizard.py:0
+msgid "This order is not waiting for your approval."
+msgstr "Cette commande n'attend pas votre approbation."
+
+#. module: rj_purchase_approval
+#: model_terms:ir.ui.view,arch_db:rj_purchase_approval.purchase_order_form_inherit_approval
+msgid "This order was refused: see the Approval tab and the chatter."
+msgstr "Cette commande a été refusée : voir l'onglet Approbation et le fil de discussion."
+
+#. module: rj_purchase_approval
+#. odoo-python
+#: code:addons/rj_purchase_approval/hooks.py:0
+msgid "This order was waiting for the native approval. The new approval circuit could not start (%s): confirm the order again once the rule is fixed."
+msgstr "Cette commande attendait l'approbation native. Le nouveau circuit d'approbation n'a pas pu démarrer (%s) : confirmez de nouveau la commande une fois la règle corrigée."
+
+#. module: rj_purchase_approval
+#: model:ir.actions.act_window,name:rj_purchase_approval.action_purchase_order_to_approve
+#: model:ir.model.fields.selection,name:rj_purchase_approval.selection__purchase_approval_review__state__pending
+#: model:ir.ui.menu,name:rj_purchase_approval.menu_purchase_order_to_approve
+#: model_terms:ir.ui.view,arch_db:rj_purchase_approval.purchase_approval_review_view_search
+msgid "To Approve"
+msgstr "À approuver"
+
+#. module: rj_purchase_approval
+#: model:ir.model.fields,field_description:rj_purchase_approval.field_purchase_order__approval_can_review
+#: model_terms:ir.ui.view,arch_db:rj_purchase_approval.purchase_order_view_search_inherit_approval
+#: model_terms:ir.ui.view,arch_db:rj_purchase_approval.view_purchase_order_filter_inherit_approval
+msgid "To Approve by Me"
+msgstr "À approuver par moi"
+
+#. module: rj_purchase_approval
+#: model:ir.model.fields.selection,name:rj_purchase_approval.selection__purchase_order__approval_state__to_correct
+#: model_terms:ir.ui.view,arch_db:rj_purchase_approval.view_purchase_order_filter_inherit_approval
+msgid "To Correct"
+msgstr "À corriger"
+
+#. module: rj_purchase_approval
+#: model:ir.model.fields,field_description:rj_purchase_approval.field_purchase_approval_review__token_expiry
+msgid "Token Expiry"
+msgstr "Expiration du jeton"
+
+#. module: rj_purchase_approval
+#: model:ir.model.fields,field_description:rj_purchase_approval.field_purchase_approval_review__token_hash
+msgid "Token Hash"
+msgstr "Empreinte du jeton"
+
+#. module: rj_purchase_approval
+#: model_terms:ir.ui.view,arch_db:rj_purchase_approval.approval_order_summary
+#: model_terms:ir.ui.view,arch_db:rj_purchase_approval.purchase_approval_review_view_list
+msgid "Total"
+msgstr "Total"
+
+#. module: rj_purchase_approval
+#: model:ir.model.fields.selection,name:rj_purchase_approval.selection__res_company__po_approval_amount_basis__total
+msgid "Total amount"
+msgstr "Montant TTC"
+
+#. module: rj_purchase_approval
+#: model:ir.model.fields.selection,name:rj_purchase_approval.selection__res_company__po_approval_amount_basis__untaxed
+#: model_terms:ir.ui.view,arch_db:rj_purchase_approval.approval_order_summary
+msgid "Untaxed amount"
+msgstr "Montant HT"
+
+#. module: rj_purchase_approval
+#: model:ir.model.fields,field_description:rj_purchase_approval.field_purchase_approval_rule__amount_max
+msgid "Up To Amount"
+msgstr "Jusqu'à"
+
+#. module: rj_purchase_approval
+#: model:ir.model.fields,field_description:rj_purchase_approval.field_purchase_approval_review__user_agent
+msgid "User Agent"
+msgstr "Navigateur"
+
+#. module: rj_purchase_approval
+#: model:ir.model.fields,help:rj_purchase_approval.field_purchase_order__approval_requester_id
+msgid "User who started the current approval cycle. They cannot approve it."
+msgstr "Utilisateur qui a lancé le cycle d'approbation en cours. Il ne peut pas l'approuver."
+
+#. module: rj_purchase_approval
+#: model:ir.model.fields,field_description:rj_purchase_approval.field_purchase_approval_rule_step__user_ids
+msgid "Users"
+msgstr "Utilisateurs"
+
+#. module: rj_purchase_approval
+#. odoo-python
+#: code:addons/rj_purchase_approval/models/purchase_order.py:0
+#: model_terms:ir.ui.view,arch_db:rj_purchase_approval.approval_order_summary
+msgid "Vendor"
+msgstr "Fournisseur"
+
+#. module: rj_purchase_approval
+#: model:purchase.approval.refusal.reason,name:rj_purchase_approval.refusal_reason_vendor
+msgid "Vendor not compliant"
+msgstr "Fournisseur non conforme"
+
+#. module: rj_purchase_approval
+#: model:ir.model.fields,field_description:rj_purchase_approval.field_purchase_approval_rule__partner_ids
+msgid "Vendors"
+msgstr "Fournisseurs"
+
+#. module: rj_purchase_approval
+#: model:ir.model.fields.selection,name:rj_purchase_approval.selection__purchase_approval_review__state__waiting
+msgid "Waiting"
+msgstr "En attente"
+
+#. module: rj_purchase_approval
+#: model:ir.model.fields,field_description:rj_purchase_approval.field_purchase_order__approval_waiting_on
+msgid "Waiting For"
+msgstr "En attente de"
+
+#. module: rj_purchase_approval
+#: model:ir.model.fields.selection,name:rj_purchase_approval.selection__purchase_order__approval_state__pending
+#: model_terms:ir.ui.view,arch_db:rj_purchase_approval.purchase_order_view_search_inherit_approval
+#: model_terms:ir.ui.view,arch_db:rj_purchase_approval.view_purchase_order_filter_inherit_approval
+msgid "Waiting for Approval"
+msgstr "En attente d'approbation"
+
+#. module: rj_purchase_approval
+#: model_terms:ir.ui.view,arch_db:rj_purchase_approval.purchase_approval_rule_view_form
+msgid "When"
+msgstr "Quand"
+
+#. module: rj_purchase_approval
+#: model_terms:ir.ui.view,arch_db:rj_purchase_approval.purchase_approval_rule_view_form
+msgid "Who approves"
+msgstr "Qui approuve"
+
+#. module: rj_purchase_approval
+#: model:ir.model.fields,field_description:rj_purchase_approval.field_purchase_approval_rule_step__parallel
+msgid "With Previous Step"
+msgstr "Avec l'étape précédente"
+
+#. module: rj_purchase_approval
+#. odoo-python
+#: code:addons/rj_purchase_approval/models/purchase_approval_review.py:0
+msgid "You cannot decide on this order: you are its author, its buyer or you submitted it."
+msgstr "Vous ne pouvez pas décider sur cette commande : vous en êtes l'auteur, l'acheteur ou vous l'avez soumise."
+
+#. module: rj_purchase_approval
+#. odoo-python
+#: code:addons/rj_purchase_approval/models/purchase_approval_rule_step.py:0
+msgid "a member of %s"
+msgstr "un membre de %s"
+
+#. module: rj_purchase_approval
+#. odoo-python
+#: code:addons/rj_purchase_approval/models/purchase_approval_rule.py:0
+msgid "and"
+msgstr "et"
+
+#. module: rj_purchase_approval
+#. odoo-python
+#: code:addons/rj_purchase_approval/models/purchase_approval_rule.py:0
+msgid "at the same time %s"
+msgstr "en même temps %s"
+
+#. module: rj_purchase_approval
+#: model_terms:ir.ui.view,arch_db:rj_purchase_approval.purchase_approval_rule_view_form
+msgid "e.g. Finance Director"
+msgstr "ex. Directeur financier"
+
+#. module: rj_purchase_approval
+#: model_terms:ir.ui.view,arch_db:rj_purchase_approval.purchase_approval_rule_view_form
+msgid "e.g. Large purchases"
+msgstr "ex. Achats importants"
+
+#. module: rj_purchase_approval
+#. odoo-python
+#: code:addons/rj_purchase_approval/models/purchase_approval_rule.py:0
+msgid "or"
+msgstr "ou"
+
+#. module: rj_purchase_approval
+#. odoo-python
+#: code:addons/rj_purchase_approval/models/purchase_approval_rule_step.py:0
+msgid "the buyer's manager"
+msgstr "le responsable de l'acheteur"
+
+#. module: rj_purchase_approval
+#. odoo-python
+#: code:addons/rj_purchase_approval/models/purchase_approval_rule.py:0
+msgid "the department is %s"
+msgstr "le département est %s"
+
+#. module: rj_purchase_approval
+#. odoo-python
+#: code:addons/rj_purchase_approval/models/purchase_approval_rule.py:0
+msgid "the expert condition is met"
+msgstr "la condition experte est remplie"
+
+#. module: rj_purchase_approval
+#. odoo-python
+#: code:addons/rj_purchase_approval/models/purchase_approval_rule_step.py:0
+msgid "the first manager whose signing limit covers the amount"
+msgstr "le premier responsable dont la limite de signature couvre le montant"
+
+#. module: rj_purchase_approval
+#. odoo-python
+#: code:addons/rj_purchase_approval/models/purchase_approval_rule_step.py:0
+msgid "the manager of the buyer's department"
+msgstr "le responsable du département de l'acheteur"
+
+#. module: rj_purchase_approval
+#. odoo-python
+#: code:addons/rj_purchase_approval/models/purchase_approval_rule.py:0
+msgid "the order contains %s products"
+msgstr "la commande contient des produits %s"
+
+#. module: rj_purchase_approval
+#. odoo-python
+#: code:addons/rj_purchase_approval/models/purchase_approval_rule.py:0
+msgid "the order contains goods"
+msgstr "la commande contient des biens"
+
+#. module: rj_purchase_approval
+#. odoo-python
+#: code:addons/rj_purchase_approval/models/purchase_approval_rule.py:0
+msgid "the order contains investments"
+msgstr "la commande contient des investissements"
+
+#. module: rj_purchase_approval
+#. odoo-python
+#: code:addons/rj_purchase_approval/models/purchase_approval_rule.py:0
+msgid "the order contains services"
+msgstr "la commande contient des services"
+
+#. module: rj_purchase_approval
+#. odoo-python
+#: code:addons/rj_purchase_approval/models/purchase_approval_rule.py:0
+msgid "the order is approved automatically"
+msgstr "la commande est approuvée automatiquement"
+
+#. module: rj_purchase_approval
+#. odoo-python
+#: code:addons/rj_purchase_approval/models/purchase_approval_rule.py:0
+msgid "the order is charged to %s"
+msgstr "la commande est imputée à %s"
+
+#. module: rj_purchase_approval
+#. odoo-python
+#: code:addons/rj_purchase_approval/models/purchase_approval_rule.py:0
+msgid "the total amount is below %(max)s"
+msgstr "le montant TTC est inférieur à %(max)s"
+
+#. module: rj_purchase_approval
+#. odoo-python
+#: code:addons/rj_purchase_approval/models/purchase_approval_rule.py:0
+msgid "the total amount is between %(min)s and %(max)s"
+msgstr "le montant TTC est compris entre %(min)s et %(max)s"
+
+#. module: rj_purchase_approval
+#. odoo-python
+#: code:addons/rj_purchase_approval/models/purchase_approval_rule.py:0
+msgid "the total amount reaches %(min)s"
+msgstr "le montant TTC atteint %(min)s"
+
+#. module: rj_purchase_approval
+#. odoo-python
+#: code:addons/rj_purchase_approval/models/purchase_approval_rule.py:0
+msgid "the untaxed amount is below %(max)s"
+msgstr "le montant HT est inférieur à %(max)s"
+
+#. module: rj_purchase_approval
+#. odoo-python
+#: code:addons/rj_purchase_approval/models/purchase_approval_rule.py:0
+msgid "the untaxed amount is between %(min)s and %(max)s"
+msgstr "le montant HT est compris entre %(min)s et %(max)s"
+
+#. module: rj_purchase_approval
+#. odoo-python
+#: code:addons/rj_purchase_approval/models/purchase_approval_rule.py:0
+msgid "the untaxed amount reaches %(min)s"
+msgstr "le montant HT atteint %(min)s"
+
+#. module: rj_purchase_approval
+#. odoo-python
+#: code:addons/rj_purchase_approval/models/purchase_approval_rule.py:0
+msgid "the vendor is %s"
+msgstr "le fournisseur est %s"
+
+#. module: rj_purchase_approval
+#. odoo-python
+#: code:addons/rj_purchase_approval/models/purchase_approval_rule.py:0
+msgid "the vendor is new"
+msgstr "le fournisseur est nouveau"
+
+#. module: rj_purchase_approval
+#. odoo-python
+#: code:addons/rj_purchase_approval/models/purchase_approval_rule.py:0
+msgid "then %s"
+msgstr "puis %s"
+
+#. module: rj_purchase_approval
+#: model:mail.template,subject:rj_purchase_approval.mail_template_purchase_approval_request
+
+msgid "{{ object.order_id.name }}: {{ 'change to approve' if object.kind == 'change' else 'approval requested' }} ({{ object.order_id.company_id.name }})"
+msgstr "{{ object.order_id.name }} : {{ 'modification à approuver' if object.kind == 'change' else 'approbation demandée' }} ({{ object.order_id.company_id.name }})"

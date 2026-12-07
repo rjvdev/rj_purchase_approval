@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="mail_template_purchase_approval_request" model="mail.template">
+        <field name="name">Purchase: approval request</field>
+        <field name="model_id" ref="rj_purchase_approval.model_purchase_approval_review"/>
+        <field name="subject">{{ object.order_id.name }}: {{ 'change to approve' if object.kind == 'change' else 'approval requested' }} ({{ object.order_id.company_id.name }})</field>
+        <field name="email_from">{{ (object.order_id.user_id.email_formatted or object.order_id.company_id.email_formatted or user.email_formatted) }}</field>
+        <field name="partner_to">{{ object.partner_id.id }}</field>
+        <field name="lang">{{ object.partner_id.lang }}</field>
+        <field name="auto_delete" eval="True"/>
+        <field name="description">Sent to each approver when their approval step starts</field>
+        <field name="body_html" type="html">
+<div style="margin: 0px; padding: 0px;">
+    <p style="margin: 0px; padding: 0px; font-size: 13px;">
+        Hello <t t-out="object.partner_id.name or ''">Marc</t>,
+        <br/><br/>
+        <t t-if="object.kind == 'change'">
+            The confirmed purchase order <strong t-out="object.order_id.name or ''">P00012</strong> was modified beyond the approved amount. Your approval is requested for the change.
+        </t>
+        <t t-else="">
+            Your approval is requested for the purchase order <strong t-out="object.order_id.name or ''">P00012</strong>.
+        </t>
+    </p>
+    <table style="margin-top: 16px; font-size: 13px; border-collapse: collapse;">
+        <tr><td style="padding: 2px 12px 2px 0;">Vendor</td><td><strong t-out="object.order_id.partner_id.name or ''">Wood Corner</strong></td></tr>
+        <tr><td style="padding: 2px 12px 2px 0;">Untaxed amount</td><td><strong t-out="format_amount(object.order_id.amount_untaxed, object.order_id.currency_id) or ''">$ 10.00</strong></td></tr>
+        <tr><td style="padding: 2px 12px 2px 0;">Total</td><td t-out="format_amount(object.order_id.amount_total, object.order_id.currency_id) or ''">$ 11.50</td></tr>
+        <tr><td style="padding: 2px 12px 2px 0;">Buyer</td><td t-out="object.order_id.user_id.name or ''">Mitchell Admin</td></tr>
+        <tr><td style="padding: 2px 12px 2px 0;">Step</td><td t-out="object.step_name or ''">Finance Director</td></tr>
+        <tr t-if="object.rule_id"><td style="padding: 2px 12px 2px 0;">Rule</td><td t-out="object.rule_id.name or ''">Large purchases</td></tr>
+    </table>
+    <t t-if="object.kind == 'change'">
+        <div style="margin-top: 16px; font-size: 13px;" t-out="object.order_id.approval_change_summary or ''"/>
+    </t>
+    <t t-else="">
+        <table style="margin-top: 16px; font-size: 13px; border-collapse: collapse; width: 100%;">
+            <tr t-foreach="object.order_id.order_line.filtered(lambda l: not l.display_type)[:5]" t-as="line">
+                <td style="padding: 2px 8px 2px 0; border-bottom: 1px solid #eee;" t-out="line.name or ''">Desk</td>
+                <td style="padding: 2px 8px; border-bottom: 1px solid #eee; text-align: right;" t-out="'%g' % line.product_qty">1</td>
+                <td style="padding: 2px 0 2px 8px; border-bottom: 1px solid #eee; text-align: right;" t-out="format_amount(line.price_subtotal, object.order_id.currency_id) or ''">$ 10.00</td>
+            </tr>
+        </table>
+    </t>
+    <div style="margin: 24px 0px 16px 0px;">
+        <a t-att-href="ctx.get('approve_url')" style="background-color: #28a745; padding: 10px 20px; text-decoration: none; color: #fff; border-radius: 5px; font-size: 14px; margin-right: 8px;">Approve</a>
+        <a t-att-href="ctx.get('refuse_url')" style="background-color: #dc3545; padding: 10px 20px; text-decoration: none; color: #fff; border-radius: 5px; font-size: 14px;">Refuse</a>
+    </div>
+    <p style="font-size: 12px; color: #666;">
+        Approve records your decision at once. Refuse opens a page to give the reason or to send the order back for correction.
+        These links are personal and can be used only once.
+        <t t-if="object.user_id"><br/>You can also <a t-att-href="ctx.get('order_url')">open the order in Odoo</a>.</t>
+    </p>
+</div>
+        </field>
+    </record>
+</odoo>

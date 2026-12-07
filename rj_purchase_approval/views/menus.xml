@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_purchase_order_to_approve" name="To Approve"
+              parent="purchase.menu_procurement_management"
+              action="action_purchase_order_to_approve" sequence="7"/>
+    <menuitem id="menu_purchase_approval_config" name="Approvals"
+              parent="purchase.menu_purchase_config" sequence="30"
+              groups="purchase.group_purchase_manager"/>
+    <menuitem id="menu_purchase_approval_rule" name="Approval Rules"
+              parent="menu_purchase_approval_config" action="action_purchase_approval_rule" sequence="10"/>
+    <menuitem id="menu_purchase_approval_limit" name="Signing Limits"
+              parent="menu_purchase_approval_config" action="action_purchase_approval_limit" sequence="20"/>
+    <menuitem id="menu_purchase_approval_refusal_reason" name="Refusal Reasons"
+              parent="menu_purchase_approval_config" action="action_purchase_approval_refusal_reason" sequence="30"/>
+    <menuitem id="menu_purchase_approval_review" name="Approval History"
+              parent="purchase.purchase_report_main" action="action_purchase_approval_review" sequence="50"/>
+</odoo>

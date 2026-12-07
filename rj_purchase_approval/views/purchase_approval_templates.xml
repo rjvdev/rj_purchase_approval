@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Order summary and circuit: shared by every approval page. -->
+    <template id="approval_order_summary" name="Purchase Approval: Order Summary">
+        <div class="card mb-3">
+            <div class="card-body">
+                <h4 class="card-title mb-1" t-out="order.name"/>
+                <div class="text-muted mb-2" t-out="order.company_id.name"/>
+                <table class="table table-sm mb-2">
+                    <tr><th>Vendor</th><td t-out="order.partner_id.name"/></tr>
+                    <tr>
+                        <th>Untaxed amount</th>
+                        <td t-out="order.amount_untaxed" t-options="{'widget': 'monetary', 'display_currency': order.currency_id}"/>
+                    </tr>
+                    <tr>
+                        <th>Total</th>
+                        <td t-out="order.amount_total" t-options="{'widget': 'monetary', 'display_currency': order.currency_id}"/>
+                    </tr>
+                    <tr><th>Buyer</th><td t-out="order.user_id.name"/></tr>
+                    <tr t-if="order.approval_rule_id"><th>Rule</th><td t-out="order.approval_rule_id.name"/></tr>
+                </table>
+                <t t-if="review.kind == 'change' and order.approval_change_summary">
+                    <h5>Change to approve</h5>
+                    <div t-out="order.approval_change_summary"/>
+                </t>
+                <t t-else="">
+                    <h5>Main lines</h5>
+                    <table class="table table-sm">
+                        <tr t-foreach="order.order_line.filtered(lambda l: not l.display_type)[:10]" t-as="line">
+                            <td t-out="line.name"/>
+                            <td class="text-end text-nowrap" t-out="'%g' % line.product_qty"/>
+                            <td class="text-end text-nowrap" t-out="line.price_subtotal" t-options="{'widget': 'monetary', 'display_currency': order.currency_id}"/>
+                        </tr>
+                    </table>
+                </t>
+            </div>
+        </div>
+        <div class="card mb-3" t-if="reviews">
+            <div class="card-body">
+                <h5>Approval circuit</h5>
+                <ul class="list-unstyled mb-0">
+                    <li t-foreach="reviews" t-as="step_review" class="mb-1">
+                        <span t-if="step_review.state == 'approved'" class="badge text-bg-success">Done</span>
+                        <span t-elif="step_review.state == 'pending'" class="badge text-bg-warning">In progress</span>
+                        <span t-elif="step_review.state == 'waiting'" class="badge text-bg-light">Next</span>
+                        <span t-elif="step_review.state in ('refused', 'correction')" class="badge text-bg-danger" t-out="dict(step_review._fields['state']._description_selection(step_review.env))[step_review.state]"/>
+                        <span t-else="" class="badge text-bg-secondary">Not needed</span>
+                        <t t-out="step_review.step_name"/> -
+                        <t t-out="step_review.user_id.name or step_review.partner_id.name"/>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </template>
+
+    <template id="approval_page" name="Purchase Approval Page">
+        <t t-call="web.frontend_layout">
+            <t t-set="title">Purchase approval</t>
+            <div class="container py-4" style="max-width: 640px;">
+                <h2 class="mb-4">Purchase approval</h2>
+                <t t-if="error">
+                    <div class="alert alert-warning" t-if="error == 'invalid'">This link is not valid.</div>
+                    <div class="alert alert-info" t-if="error == 'done'">This approval request has already been processed. No further action is needed.</div>
+                    <div class="alert alert-warning" t-if="error == 'expired'">This link has expired. Open the order in Odoo or ask the buyer for a new request.</div>
+                    <div class="alert alert-danger" t-if="error == 'failed'">The approval could not be recorded: <t t-out="message"/></div>
+                </t>
+                <t t-elif="done">
+                    <div class="alert alert-success" t-if="done == 'approve'">Thank you, your approval is recorded.</div>
+                    <div class="alert alert-success" t-if="done == 'refuse'">Thank you, your refusal is recorded. The buyer is informed.</div>
+                    <div class="alert alert-success" t-if="done == 'correction'">Thank you, the order is sent back to the buyer for correction.</div>
+                </t>
+                <t t-if="order and review and not error or (order and error == 'failed')">
+                    <t t-call="rj_purchase_approval.approval_order_summary"/>
+                </t>
+                <form t-if="form and not done" method="post" t-att-action="'/purchase_approval/%s/refuse' % token">
+                    <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                    <div class="alert alert-danger" t-if="message" t-out="message"/>
+                    <div class="mb-3">
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="decision" id="decision_refuse" value="refuse" t-att-checked="decision != 'correction'"/>
+                            <label class="form-check-label" for="decision_refuse">Refuse the order</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="decision" id="decision_correction" value="correction" t-att-checked="decision == 'correction'"/>
+                            <label class="form-check-label" for="decision_correction">Send it back to the buyer for correction</label>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" for="refusal_reason_id">Reason (for a refusal)</label>
+                        <select class="form-select" name="refusal_reason_id" id="refusal_reason_id">
+                            <option value="">Choose a reason...</option>
+                            <option t-foreach="reasons" t-as="reason" t-att-value="reason.id" t-out="reason.name"/>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" for="comment">Comment</label>
+                        <textarea class="form-control" name="comment" id="comment" rows="4" t-out="comment or ''"/>
+                    </div>
+                    <button type="submit" class="btn btn-danger w-100">Send my decision</button>
+                </form>
+            </div>
+        </t>
+    </template>
+</odoo>

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="purchase_approval_limit_view_list" model="ir.ui.view">
+        <field name="name">purchase.approval.limit.list</field>
+        <field name="model">purchase.approval.limit</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="employee_id"/>
+                <field name="job_id"/>
+                <field name="document_type" optional="hide"/>
+                <field name="purchase_limit"/>
+                <field name="approval_limit"/>
+                <field name="currency_id" groups="base.group_multi_currency"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="purchase_approval_limit_view_search" model="ir.ui.view">
+        <field name="name">purchase.approval.limit.search</field>
+        <field name="model">purchase.approval.limit</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="employee_id"/>
+                <field name="job_id"/>
+                <group>
+                    <filter name="group_job" string="Job Position" context="{'group_by': 'job_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_purchase_approval_limit" model="ir.actions.act_window">
+        <field name="name">Signing Limits</field>
+        <field name="res_model">purchase.approval.limit</field>
+        <field name="view_mode">list</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Set signing limits</p>
+            <p>For an employee or a job position: up to which amount a buyer orders without approval,
+               and up to which amount a manager approves. A limit set on the employee replaces
+               the limit of their job position.</p>
+        </field>
+    </record>
+</odoo>
